@@ -1,0 +1,184 @@
+- name: Configurar la VM de la PoC Oracle
+  hosts: oracle
+  become: true
+
+  vars:
+    acme_email: "{{ lookup('env', 'ACME_EMAIL') }}"
+    acme_staging: false
+    stack_dir: "/home/{{ ansible_user }}/docker-stack"
+
+  pre_tasks:
+    - name: Comprobar el email de ACME
+      ansible.builtin.assert:
+        that: acme_email | length > 0
+        fail_msg: "Define ACME_EMAIL en el entorno o pasa -e acme_email=..."
+
+    - name: Esperar a que termine cloud-init
+      ansible.builtin.command: cloud-init status --wait
+      changed_when: false
+
+  tasks:
+    - name: Paquetes base
+      ansible.builtin.apt:
+        name: [ca-certificates, curl, openssl, unattended-upgrades]
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Crear swap de 4 GB
+      ansible.builtin.shell: |
+        set -e
+        fallocate -l 4G /swapfile
+        chmod 600 /swapfile
+        mkswap /swapfile
+        swapon /swapfile
+      args:
+        creates: /swapfile
+
+    - name: Swap persistente
+      ansible.builtin.lineinfile:
+        path: /etc/fstab
+        line: "/swapfile none swap sw 0 0"
+
+    - name: SSH solo con clave y sin root
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/00-poc.conf
+        mode: "0644"
+        content: |
+          PasswordAuthentication no
+          KbdInteractiveAuthentication no
+          PermitRootLogin no
+        validate: sshd -t -f %s
+      notify: Recargar SSH
+
+    - name: Directorio de claves APT
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: "0755"
+
+    - name: Clave del repositorio de Docker
+      ansible.builtin.get_url:
+        url: https://download.docker.com/linux/ubuntu/gpg
+        dest: /etc/apt/keyrings/docker.asc
+        mode: "0644"
+
+    - name: Repositorio de Docker
+      ansible.builtin.apt_repository:
+        repo: >-
+          deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc]
+          https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable
+        filename: docker
+
+    - name: Instalar Docker
+      ansible.builtin.apt:
+        name: [docker-ce, docker-ce-cli, containerd.io, docker-compose-plugin]
+        update_cache: true
+
+    - name: Docker activo al arrancar
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Directorios del stack
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0750"
+      loop:
+        - "{{ stack_dir }}"
+        - "{{ stack_dir }}/sql"
+
+    - name: Generar contraseñas (solo la primera vez)
+      ansible.builtin.shell: |
+        set -e
+        umask 077
+        printf 'ORACLE_PWD=Ora_%s\nAPP_PASSWORD=App_%s\n' \
+          "$(openssl rand -hex 12)" "$(openssl rand -hex 12)" > .env
+      args:
+        chdir: "{{ stack_dir }}"
+        creates: "{{ stack_dir }}/.env"
+
+    - name: Contraseña de la web (solo la primera vez)
+      ansible.builtin.shell: |
+        set -e
+        grep -q '^WEB_PASSWORD=' .env && exit 0
+        printf 'WEB_PASSWORD=Web_%s\n' "$(openssl rand -hex 12)" >> .env
+        echo creada
+      args:
+        chdir: "{{ stack_dir }}"
+      register: web_password
+      changed_when: "'creada' in web_password.stdout"
+
+    - name: Directorios de la app y de autenticación
+      ansible.builtin.file:
+        path: "{{ stack_dir }}/{{ item }}"
+        state: directory
+        mode: "0755"
+      loop: [app, auth]
+
+    - name: Fichero de usuarios de basic auth
+      ansible.builtin.shell: |
+        set -e
+        . ./.env
+        hash=$(printf '%s' "$WEB_PASSWORD" | openssl passwd -apr1 -stdin)
+        printf 'admin:%s\n' "$hash" > auth/users
+        chmod 600 auth/users
+      args:
+        chdir: "{{ stack_dir }}"
+        creates: "{{ stack_dir }}/auth/users"
+
+    # Lista explícita: así nunca se suben .env.local, node_modules ni .next.
+    - name: Copiar el código de la app
+      ansible.builtin.copy:
+        src: "../app/{{ item }}"
+        dest: "{{ stack_dir }}/app/"
+      loop:
+        - app
+        - lib
+        - package.json
+        - package-lock.json
+        - tsconfig.json
+        - next.config.mjs
+        - Dockerfile
+        - .dockerignore
+
+    - name: Docker Compose
+      ansible.builtin.template:
+        src: templates/docker-compose.yml.j2
+        dest: "{{ stack_dir }}/docker-compose.yml"
+        mode: "0640"
+        backup: true
+
+    - name: Copiar scripts SQL
+      ansible.builtin.copy:
+        src: "{{ item }}"
+        dest: "{{ stack_dir }}/sql/"
+        mode: "0640"
+      with_fileglob:
+        - "../sql/*"
+
+    - name: Arrancar el stack y esperar a Oracle (la primera vez tarda)
+      ansible.builtin.command: docker compose up -d --build --wait --wait-timeout 1800
+      args:
+        chdir: "{{ stack_dir }}"
+      register: compose
+      changed_when: "'Started' in compose.stderr or 'Created' in compose.stderr"
+
+    - name: Crear usuario, tabla, datos y paquete
+      ansible.builtin.shell: |
+        set -a
+        . ./.env
+        set +a
+        bash sql/aplicar.sh oracle
+      args:
+        chdir: "{{ stack_dir }}"
+      changed_when: false
+
+  handlers:
+    - name: Recargar SSH
+      ansible.builtin.service:
+        name: ssh
+        state: reloaded

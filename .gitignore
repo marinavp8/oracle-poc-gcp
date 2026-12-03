@@ -1,0 +1,16 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+ansible/inventory.ini
+.env*
+!.env.example
+node_modules/
+.next/
+next-env.d.ts
+*.bak
+*.tfplan
+/informe-sesion.html
+# Lo genera next dev
+app/AGENTS.md

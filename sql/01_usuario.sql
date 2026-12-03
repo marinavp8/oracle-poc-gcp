@@ -1,0 +1,11 @@
+DECLARE
+  v_existe NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO v_existe FROM dba_users WHERE username = 'APP_CLIENTES';
+  IF v_existe = 0 THEN
+    EXECUTE IMMEDIATE 'CREATE USER app_clientes IDENTIFIED BY "&app_password" '
+      || 'DEFAULT TABLESPACE users QUOTA 500M ON users';
+  END IF;
+END;
+/
+GRANT CREATE SESSION, CREATE TABLE, CREATE PROCEDURE, CREATE SEQUENCE TO app_clientes;

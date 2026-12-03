@@ -1,0 +1,2 @@
+# Copiar a terraform.tfvars. Tu IP: curl -4 https://ifconfig.me
+ssh_allowed_cidr = "203.0.113.10/32"

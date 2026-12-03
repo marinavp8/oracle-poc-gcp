@@ -1,0 +1,1921 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informe de sesión · PoC Oracle</title><style>
+:root{--bg:#fcfcfb;--fg:#0b0b0b;--mut:#52514e;--line:#e4e3df;--card:#fff;--s1:#2a78d6}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1a19;--fg:#fff;--mut:#c3c2b7;--line:#383835;--card:#222221;--s1:#3987e5}}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;max-width:1000px;margin:auto;padding:24px}
+h2{margin-top:2.2em;border-bottom:1px solid var(--line)}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}.tile b{font-size:26px;display:block}small,.mut,.tile div{color:var(--mut)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+svg{width:100%}svg text{fill:var(--mut);font-size:11px}.grid{stroke:var(--line)}.bar{fill:var(--s1)}.bar:hover{opacity:.7}
+pre{background:var(--card);border:1px solid var(--line);padding:10px;overflow-x:auto;font-size:12px;max-height:420px}summary{cursor:pointer;padding:3px 0}
+</style><h1>Informe de sesión: PoC Oracle en GCP</h1><p class="mut">3 de diciembre de 2026, 20:22–21:48 (hora peninsular). Datos del registro local de Claude Code, hasta justo antes de pedir este informe.</p><div class="tiles"><div class="tile"><div>Llamadas al modelo</div><b>56</b><small>hilo principal</small></div><div class="tile"><div>Coste estimado</div><b>$1,57</b><small>precio de lista de la API</small></div><div class="tile"><div>Google Cloud</div><b>≈ $0,08</b><small>$57,70 al mes encendida</small></div><div class="tile"><div>Tokens totales</div><b>5,36 M</b><small>63.309 de salida</small></div><div class="tile"><div>Llamadas a tools</div><b>46</b><small>40 de Bash</small></div><div class="tile"><div>Duración</div><b>85 min 39 s</b><small>37 min 48 s en turnos</small></div><div class="tile"><div>Incidencias</div><b>10</b><small>3 marcadas como error por las tools</small></div></div><h2>Modelo, tokens y coste</h2><p>Modelo: <b>claude-sonnet-5-5</b>, esfuerzo <code>medium</code>, en las 56 llamadas.</p><div class="scroll"><table><thead><tr><th>Concepto</th><th>Tokens</th><th>$ por millón</th><th>Coste</th></tr></thead><tbody><tr><td class="">Entrada sin caché</td><td class="n">138</td><td class="n">2,00</td><td class="n">$0,0003</td></tr><tr><td class="">Escritura de caché (1 h)</td><td class="n">104.111</td><td class="n">4,00</td><td class="n">$0,4164</td></tr><tr><td class="">Escritura de caché (5 min)</td><td class="n">0</td><td class="n">2,50</td><td class="n">$0,0000</td></tr><tr><td class="">Lectura de caché</td><td class="n">5.190.798</td><td class="n">0,10</td><td class="n">$0,5191</td></tr><tr><td class="">Salida (incluye 11.455 de razonamiento)</td><td class="n">63.309</td><td class="n">10,00</td><td class="n">$0,6331</td></tr><tr><td class=""><b>Total</b></td><td class="n"><b>5.358.356</b></td><td class="n"></td><td class="n"><b>$1,57</b></td></tr></tbody></table></div><p>Sin caché de prompts habría costado unos <b>$11,22</b>.</p><p class="mut">No incluye: las llamadas auxiliares que no registran tokens (títulos, resúmenes, la búsqueda web), ni el gasto de Google Cloud, que va en su propio apartado. Si usas una suscripción, esto no es lo que se te factura.</p><h3>Contexto por llamada (tokens)</h3><svg viewBox="0 0 900 172" role="img"><line class="grid" x1="55" x2="900" y1="150.0" y2="150.0"/><text x="50" y="154.0" text-anchor="end">0k</text><line class="grid" x1="55" x2="900" y1="80.0" y2="80.0"/><text x="50" y="84.0" text-anchor="end">65k</text><line class="grid" x1="55" x2="900" y1="10.0" y2="10.0"/><text x="50" y="14.0" text-anchor="end">130k</text><rect class="bar" x="60.0" y="102.7" width="13.0" height="47.3" rx="2"><title>Llamada 1 · 20:22:26 · 43.851 tokens</title></rect><text x="67.5" y="165" text-anchor="middle">1</text><rect class="bar" x="75.0" y="102.4" width="13.0" height="47.6" rx="2"><title>Llamada 2 · 20:22:30 · 44.177 tokens</title></rect><rect class="bar" x="90.0" y="101.8" width="13.0" height="48.2" rx="2"><title>Llamada 3 · 20:22:34 · 44.667 tokens</title></rect><rect class="bar" x="105.0" y="100.2" width="13.0" height="49.8" rx="2"><title>Llamada 4 · 20:22:39 · 46.162 tokens</title></rect><rect class="bar" x="120.0" y="99.0" width="13.0" height="51.0" rx="2"><title>Llamada 5 · 20:22:53 · 47.337 tokens</title></rect><text x="127.5" y="165" text-anchor="middle">5</text><rect class="bar" x="135.0" y="94.1" width="13.0" height="55.9" rx="2"><title>Llamada 6 · 20:23:12 · 51.828 tokens</title></rect><rect class="bar" x="150.0" y="92.6" width="13.0" height="57.4" rx="2"><title>Llamada 7 · 20:25:46 · 53.234 tokens</title></rect><rect class="bar" x="165.0" y="90.5" width="13.0" height="59.5" rx="2"><title>Llamada 8 · 20:25:58 · 55.205 tokens</title></rect><rect class="bar" x="180.0" y="89.6" width="13.0" height="60.4" rx="2"><title>Llamada 9 · 20:26:53 · 56.038 tokens</title></rect><rect class="bar" x="195.0" y="87.8" width="13.0" height="62.2" rx="2"><title>Llamada 10 · 20:27:03 · 57.716 tokens</title></rect><text x="202.5" y="165" text-anchor="middle">10</text><rect class="bar" x="210.0" y="87.3" width="13.0" height="62.7" rx="2"><title>Llamada 11 · 20:32:46 · 58.151 tokens</title></rect><rect class="bar" x="225.0" y="85.0" width="13.0" height="65.0" rx="2"><title>Llamada 12 · 20:33:19 · 60.271 tokens</title></rect><rect class="bar" x="240.0" y="64.4" width="13.0" height="85.6" rx="2"><title>Llamada 13 · 20:35:03 · 79.382 tokens</title></rect><rect class="bar" x="255.0" y="63.2" width="13.0" height="86.8" rx="2"><title>Llamada 14 · 20:35:50 · 80.547 tokens</title></rect><rect class="bar" x="270.0" y="61.3" width="13.0" height="88.7" rx="2"><title>Llamada 15 · 20:35:57 · 82.231 tokens</title></rect><text x="277.5" y="165" text-anchor="middle">15</text><rect class="bar" x="285.0" y="58.7" width="13.0" height="91.3" rx="2"><title>Llamada 16 · 20:36:17 · 84.684 tokens</title></rect><rect class="bar" x="300.0" y="57.7" width="13.0" height="92.3" rx="2"><title>Llamada 17 · 20:37:03 · 85.616 tokens</title></rect><rect class="bar" x="315.0" y="55.1" width="13.0" height="94.9" rx="2"><title>Llamada 18 · 20:37:42 · 88.064 tokens</title></rect><rect class="bar" x="330.0" y="54.3" width="13.0" height="95.7" rx="2"><title>Llamada 19 · 20:48:04 · 88.809 tokens</title></rect><rect class="bar" x="345.0" y="49.1" width="13.0" height="100.9" rx="2"><title>Llamada 20 · 20:48:16 · 93.603 tokens</title></rect><text x="352.5" y="165" text-anchor="middle">20</text><rect class="bar" x="360.0" y="48.7" width="13.0" height="101.3" rx="2"><title>Llamada 21 · 20:48:23 · 93.962 tokens</title></rect><rect class="bar" x="375.0" y="47.8" width="13.0" height="102.2" rx="2"><title>Llamada 22 · 20:49:31 · 94.823 tokens</title></rect><rect class="bar" x="390.0" y="47.3" width="13.0" height="102.7" rx="2"><title>Llamada 23 · 20:49:39 · 95.249 tokens</title></rect><rect class="bar" x="405.0" y="46.8" width="13.0" height="103.2" rx="2"><title>Llamada 24 · 20:50:40 · 95.734 tokens</title></rect><rect class="bar" x="420.0" y="45.5" width="13.0" height="104.5" rx="2"><title>Llamada 25 · 20:51:45 · 96.939 tokens</title></rect><text x="427.5" y="165" text-anchor="middle">25</text><rect class="bar" x="435.0" y="44.8" width="13.0" height="105.2" rx="2"><title>Llamada 26 · 20:51:47 · 97.623 tokens</title></rect><rect class="bar" x="450.0" y="44.3" width="13.0" height="105.7" rx="2"><title>Llamada 27 · 21:02:47 · 98.053 tokens</title></rect><rect class="bar" x="465.0" y="43.3" width="13.0" height="106.7" rx="2"><title>Llamada 28 · 21:02:49 · 98.948 tokens</title></rect><rect class="bar" x="480.0" y="42.6" width="13.0" height="107.4" rx="2"><title>Llamada 29 · 21:03:08 · 99.654 tokens</title></rect><rect class="bar" x="495.0" y="41.5" width="13.0" height="108.5" rx="2"><title>Llamada 30 · 21:10:39 · 100.642 tokens</title></rect><text x="502.5" y="165" text-anchor="middle">30</text><rect class="bar" x="510.0" y="39.1" width="13.0" height="110.9" rx="2"><title>Llamada 31 · 21:13:52 · 102.908 tokens</title></rect><rect class="bar" x="525.0" y="38.3" width="13.0" height="111.7" rx="2"><title>Llamada 32 · 21:14:02 · 103.584 tokens</title></rect><rect class="bar" x="540.0" y="37.3" width="13.0" height="112.7" rx="2"><title>Llamada 33 · 21:22:32 · 104.494 tokens</title></rect><rect class="bar" x="555.0" y="37.1" width="13.0" height="112.9" rx="2"><title>Llamada 34 · 21:22:35 · 104.757 tokens</title></rect><rect class="bar" x="570.0" y="36.6" width="13.0" height="113.4" rx="2"><title>Llamada 35 · 21:22:43 · 105.216 tokens</title></rect><text x="577.5" y="165" text-anchor="middle">35</text><rect class="bar" x="585.0" y="35.9" width="13.0" height="114.1" rx="2"><title>Llamada 36 · 21:23:15 · 105.869 tokens</title></rect><rect class="bar" x="600.0" y="34.9" width="13.0" height="115.1" rx="2"><title>Llamada 37 · 21:24:20 · 106.768 tokens</title></rect><rect class="bar" x="615.0" y="34.5" width="13.0" height="115.5" rx="2"><title>Llamada 38 · 21:27:08 · 107.134 tokens</title></rect><rect class="bar" x="630.0" y="29.9" width="13.0" height="120.1" rx="2"><title>Llamada 39 · 21:28:05 · 111.397 tokens</title></rect><rect class="bar" x="645.0" y="28.1" width="13.0" height="121.9" rx="2"><title>Llamada 40 · 21:38:13 · 113.092 tokens</title></rect><text x="652.5" y="165" text-anchor="middle">40</text><rect class="bar" x="660.0" y="27.7" width="13.0" height="122.3" rx="2"><title>Llamada 41 · 21:38:19 · 113.479 tokens</title></rect><rect class="bar" x="675.0" y="26.1" width="13.0" height="123.9" rx="2"><title>Llamada 42 · 21:38:27 · 114.962 tokens</title></rect><rect class="bar" x="690.0" y="24.9" width="13.0" height="125.1" rx="2"><title>Llamada 43 · 21:38:33 · 116.025 tokens</title></rect><rect class="bar" x="705.0" y="22.9" width="13.0" height="127.1" rx="2"><title>Llamada 44 · 21:38:45 · 117.936 tokens</title></rect><rect class="bar" x="720.0" y="22.1" width="13.0" height="127.9" rx="2"><title>Llamada 45 · 21:38:46 · 118.669 tokens</title></rect><text x="727.5" y="165" text-anchor="middle">45</text><rect class="bar" x="735.0" y="21.0" width="13.0" height="129.0" rx="2"><title>Llamada 46 · 21:38:47 · 119.679 tokens</title></rect><rect class="bar" x="750.0" y="20.2" width="13.0" height="129.8" rx="2"><title>Llamada 47 · 21:38:51 · 120.430 tokens</title></rect><rect class="bar" x="765.0" y="19.7" width="13.0" height="130.3" rx="2"><title>Llamada 48 · 21:40:10 · 120.884 tokens</title></rect><rect class="bar" x="780.0" y="17.4" width="13.0" height="132.6" rx="2"><title>Llamada 49 · 21:41:11 · 123.003 tokens</title></rect><rect class="bar" x="795.0" y="15.9" width="13.0" height="134.1" rx="2"><title>Llamada 50 · 21:41:20 · 124.348 tokens</title></rect><text x="802.5" y="165" text-anchor="middle">50</text><rect class="bar" x="810.0" y="14.7" width="13.0" height="135.3" rx="2"><title>Llamada 51 · 21:41:25 · 125.514 tokens</title></rect><rect class="bar" x="825.0" y="13.4" width="13.0" height="136.6" rx="2"><title>Llamada 52 · 21:41:36 · 126.727 tokens</title></rect><rect class="bar" x="840.0" y="12.5" width="13.0" height="137.5" rx="2"><title>Llamada 53 · 21:46:52 · 127.498 tokens</title></rect><rect class="bar" x="855.0" y="11.8" width="13.0" height="138.2" rx="2"><title>Llamada 54 · 21:47:11 · 128.219 tokens</title></rect><rect class="bar" x="870.0" y="10.5" width="13.0" height="139.5" rx="2"><title>Llamada 55 · 21:47:53 · 129.395 tokens</title></rect><text x="877.5" y="165" text-anchor="middle">55</text><rect class="bar" x="885.0" y="10.0" width="13.0" height="140.0" rx="2"><title>Llamada 56 · 21:48:03 · 129.860 tokens</title></rect></svg><p class="mut">Empieza en 43.851 (instrucciones, tools y skills, antes de hacer nada) y termina en 129.860.</p><h2>Coste de la máquina en Google Cloud</h2><p><b>Actualización:</b> la infraestructura se eliminó después con <code>terraform destroy</code> (8 recursos), así que ya no genera coste. Los importes de abajo son los calculados antes de eliminarla.</p><p><code>oracle-poc</code>: Spot <code>e2-custom-4-8192</code>, 50 GB <code>pd-balanced</code>, IP estática, <code>us-central1</code> (Iowa).</p><div class="scroll"><table><thead><tr><th>Concepto</th><th>Precio de lista</th><th>Por hora</th><th>Al mes (730 h)</th></tr></thead><tbody><tr><td class="">4 vCPU Spot</td><td class="n">$0,01374 por vCPU y hora</td><td class="n">$0,0550</td><td class="n">$40,12</td></tr><tr><td class="">8 GB de RAM Spot</td><td class="n">$0,001842 por GB y hora</td><td class="n">$0,0147</td><td class="n">$10,76</td></tr><tr><td class="">Disco de 50 GB</td><td class="n">$0,10 por GB y mes</td><td class="n">$0,0068</td><td class="n">$5,00</td></tr><tr><td class="">IP externa en VM Spot</td><td class="n">$0,0025 por hora</td><td class="n">$0,0025</td><td class="n">$1,82</td></tr><tr><td class=""><b>Total encendida</b></td><td class="n"></td><td class="n"><b>$0,0790</b></td><td class="n"><b>$57,70</b></td></tr></tbody></table></div><div class="scroll"><table><thead><tr><th>Escenario</th><th>Al mes</th></tr></thead><tbody><tr><td class="">Spot encendida todo el mes</td><td class="n">$57,70</td></tr><tr><td class="">Parada (disco + IP estática sin usar a $0,01 por hora)</td><td class="n">$12,30</td></tr><tr><td class="">La misma VM sin Spot, encendida todo el mes</td><td class="n">$93,45</td></tr><tr><td class="">Tras <code>terraform destroy</code></td><td class="n">$0,00</td></tr></tbody></table></div><p><b>Gastado hasta las 21:53 (hora peninsular): unos $0,08</b>, con unos 58 minutos de VM encendida según las operaciones de Compute Engine.</p><p class="mut">Precios consultados el 3 de diciembre de 2026 en el catálogo de Cloud Billing. Es una estimación, no la factura: no incluye impuestos, tráfico de salida ni descuentos o créditos. El precio Spot puede cambiar.</p><h2>Turnos y tiempos</h2><h3>Coste por turno</h3><svg viewBox="0 0 900 172" role="img"><line class="grid" x1="55" x2="900" y1="150.0" y2="150.0"/><text x="50" y="154.0" text-anchor="end">$0,00</text><line class="grid" x1="55" x2="900" y1="80.0" y2="80.0"/><text x="50" y="84.0" text-anchor="end">$0,22</text><line class="grid" x1="55" x2="900" y1="10.0" y2="10.0"/><text x="50" y="14.0" text-anchor="end">$0,44</text><rect class="bar" x="60.0" y="67.3" width="68.0" height="82.7" rx="2"><title>Turno 1: refina el intent y crea unas especificaciones y preguntame s · $0,261</title></rect><text x="95.0" y="165" text-anchor="middle">1</text><rect class="bar" x="130.0" y="137.9" width="68.0" height="12.1" rx="2"><title>Turno 2: la maquina vm tiene que ser spot en iowa · $0,038</title></rect><text x="165.0" y="165" text-anchor="middle">2</text><rect class="bar" x="200.0" y="10.0" width="68.0" height="140.0" rx="2"><title>Turno 3: sí, genera el código · $0,443</title></rect><text x="235.0" y="165" text-anchor="middle">3</text><rect class="bar" x="270.0" y="128.8" width="68.0" height="21.2" rx="2"><title>Turno 4: login realizado  y el email &lt;email&gt; · $0,067</title></rect><text x="305.0" y="165" text-anchor="middle">4</text><rect class="bar" x="340.0" y="141.4" width="68.0" height="8.6" rx="2"><title>Turno 5: aplica · $0,027</title></rect><text x="375.0" y="165" text-anchor="middle">5</text><rect class="bar" x="410.0" y="136.0" width="68.0" height="14.0" rx="2"><title>Turno 6: ya esta · $0,044</title></rect><text x="445.0" y="165" text-anchor="middle">6</text><rect class="bar" x="480.0" y="109.4" width="68.0" height="40.6" rx="2"><title>Turno 7: (aviso automático: fin de tarea en segundo plano) · $0,128</title></rect><text x="515.0" y="165" text-anchor="middle">7</text><rect class="bar" x="550.0" y="135.7" width="68.0" height="14.3" rx="2"><title>Turno 8: la maquina esta parada? · $0,045</title></rect><text x="585.0" y="165" text-anchor="middle">8</text><rect class="bar" x="620.0" y="138.9" width="68.0" height="11.1" rx="2"><title>Turno 9: sí, arráncala y reabre el túnel · $0,035</title></rect><text x="655.0" y="165" text-anchor="middle">9</text><rect class="bar" x="690.0" y="69.8" width="68.0" height="80.2" rx="2"><title>Turno 10: quiero que la aplicacion web corra en la vm y conectada con  · $0,254</title></rect><text x="725.0" y="165" text-anchor="middle">10</text><rect class="bar" x="760.0" y="106.5" width="68.0" height="43.5" rx="2"><title>Turno 11: (aviso automático: fin de tarea en segundo plano) · $0,138</title></rect><text x="795.0" y="165" text-anchor="middle">11</text><rect class="bar" x="830.0" y="122.3" width="68.0" height="27.7" rx="2"><title>Turno 12: hecho · $0,088</title></rect><text x="865.0" y="165" text-anchor="middle">12</text></svg><div class="scroll"><table><thead><tr><th>#</th><th>Hora</th><th>Petición</th><th>Llamadas</th><th>Tools</th><th>Salida</th><th>Caché leída</th><th>Duración</th><th>Coste</th></tr></thead><tbody><tr><td class="">1</td><td class="">20:22</td><td class="">refina el intent y crea unas especificaciones y preguntame si tienes dudas</td><td class="n">8</td><td class="n">8</td><td class="n">8.775</td><td class="n">351.819</td><td class="n">3 min 34 s</td><td class="n">$0,261</td></tr><tr><td class="">2</td><td class="">20:26</td><td class="">la maquina vm tiene que ser spot en iowa</td><td class="n">2</td><td class="n">1</td><td class="n">1.725</td><td class="n">111.237</td><td class="n">12 s</td><td class="n">$0,038</td></tr><tr><td class="">3</td><td class="">20:32</td><td class="">sí, genera el código</td><td class="n">8</td><td class="n">8</td><td class="n">26.421</td><td class="n">589.004</td><td class="n">4 min 58 s</td><td class="n">$0,443</td></tr><tr><td class="">4</td><td class="">20:48</td><td class="">login realizado  y el email &lt;email&gt;</td><td class="n">3</td><td class="n">2</td><td class="n">1.927</td><td class="n">271.191</td><td class="n">21 s</td><td class="n">$0,067</td></tr><tr><td class="">5</td><td class="">20:49</td><td class="">aplica</td><td class="n">2</td><td class="n">1</td><td class="n">638</td><td class="n">189.633</td><td class="n">10 s</td><td class="n">$0,027</td></tr><tr><td class="">6</td><td class="">20:50</td><td class="">ya esta</td><td class="n">3</td><td class="n">2</td><td class="n">791</td><td class="n">288.391</td><td class="n">1 min 9 s</td><td class="n">$0,044</td></tr><tr><td class="">7</td><td class="">21:02</td><td class="">(aviso automático: fin de tarea en segundo plano)</td><td class="n">6</td><td class="n">5</td><td class="n">4.485</td><td class="n">597.872</td><td class="n">11 min 16 s</td><td class="n">$0,128</td></tr><tr><td class="">8</td><td class="">21:22</td><td class="">la maquina esta parada?</td><td class="n">3</td><td class="n">2</td><td class="n">1.083</td><td class="n">313.724</td><td class="n">13 s</td><td class="n">$0,045</td></tr><tr><td class="">9</td><td class="">21:23</td><td class="">sí, arráncala y reabre el túnel</td><td class="n">2</td><td class="n">1</td><td class="n">1.030</td><td class="n">211.713</td><td class="n">1 min 9 s</td><td class="n">$0,035</td></tr><tr><td class="">10</td><td class="">21:26</td><td class="">quiero que la aplicacion web corra en la vm y conectada con traefik</td><td class="n">10</td><td class="n">9</td><td class="n">8.650</td><td class="n">1.139.454</td><td class="n">11 min 55 s</td><td class="n">$0,254</td></tr><tr><td class="">11</td><td class="">21:40</td><td class="">(aviso automático: fin de tarea en segundo plano)</td><td class="n">5</td><td class="n">4</td><td class="n">5.107</td><td class="n">614.167</td><td class="n">1 min 32 s</td><td class="n">$0,138</td></tr><tr><td class="">12</td><td class="">21:46</td><td class="">hecho</td><td class="n">4</td><td class="n">3</td><td class="n">2.677</td><td class="n">512.593</td><td class="n">1 min 14 s</td><td class="n">$0,088</td></tr></tbody></table></div><p>Tiempo ejecutando tools: <b>28 min 39 s</b>. Esperando tu respuesta a las preguntas: 2 min 26 s. El resto de la sesión es lectura, pausas y tareas en segundo plano.</p><p class="mut">La duración de un turno termina en su última llamada o resultado; no cuenta lo que siguió corriendo en segundo plano.</p><h2>Tools usadas</h2><div class="scroll"><table><thead><tr><th>Tool</th><th>Usos</th><th>Tiempo total</th></tr></thead><tbody><tr><td class="">Bash</td><td class="n">40</td><td class="n">28 min 34 s</td></tr><tr><td class="">ToolSearch</td><td class="n">2</td><td class="n">0 s</td></tr><tr><td class="">Read</td><td class="n">1</td><td class="n">0 s</td></tr><tr><td class="">WebSearch</td><td class="n">1</td><td class="n">4 s</td></tr><tr><td class="">AskUserQuestion</td><td class="n">1</td><td class="n">2 min 26 s</td></tr><tr><td class="">TaskStop</td><td class="n">1</td><td class="n">0 s</td></tr></tbody></table></div><h3>Las más lentas</h3><div class="scroll"><table><thead><tr><th>Hora</th><th>Acción</th><th>Duración</th></tr></thead><tbody><tr><td class="">21:28:11</td><td class="">Deploy app to VM and test through Traefik</td><td class="n">10 min 0 s</td></tr><tr><td class="">21:03:08</td><td class="">Rerun playbook with real certificate, verify idempotency</td><td class="n">7 min 27 s</td></tr><tr><td class="">21:10:46</td><td class="">Test CRUD through tunnel and persistence after VM stop/start</td><td class="n">3 min 2 s</td></tr><tr><td class="">20:23:18</td><td class="">AskUserQuestion</td><td class="n">2 min 26 s</td></tr><tr><td class="">20:50:40</td><td class="">Re-plan and apply Terraform</td><td class="n">1 min 3 s</td></tr><tr><td class="">21:23:15</td><td class="">Start VM, reopen tunnel and verify data</td><td class="n">1 min 2 s</td></tr><tr><td class="">21:40:10</td><td class="">Verify the deployed web app through Traefik</td><td class="n">58 s</td></tr></tbody></table></div><p class="mut">La de 10 minutos se pasó a segundo plano al agotar el límite.</p><h2>Errores e incidencias</h2><p class="mut">Lista revisada a mano: muchos fallos no quedan marcados como error porque el comando devolvía código 0.</p><div class="scroll"><table><thead><tr><th>Qué pasó</th><th>Dónde</th><th>Resolución</th><th>Valoración</th></tr></thead><tbody><tr><td class="">Tildes corruptas al cargar los datos (sqlplus sin UTF-8)</td><td class="">Pruebas locales</td><td class="">Corregido antes de desplegar</td><td class="">Útil: la prueba lo evitó en la nube</td></tr><tr><td class=""><code>DROP USER</code> con sesiones abiertas (ORA-01940)</td><td class="">Script de prueba</td><td class="">Reintento</td><td class="">Mío, evitable</td></tr><tr><td class="">zsh no separa palabras: el navegador no se lanzó (exit 127)</td><td class="">Script de prueba</td><td class="">Reintento</td><td class="">Mío, evitable</td></tr><tr><td class=""><code>terraform apply</code>: <code>invalid_rapt</code> en las credenciales ADC</td><td class="">Despliegue</td><td class="">Nuevo login del usuario</td><td class="">Evitable comprobando ADC antes del plan</td></tr><tr><td class=""><code>ansible.cfg</code> anulaba la reutilización de SSH: unos 25 s por fichero</td><td class="">Despliegue web (afectó a todos los playbooks)</td><td class="">Parado, ControlMaster + pipelining</td><td class="">Mío, el más caro en tiempo</td></tr><tr><td class="">Playbook construía la imagen antes de generar el Compose (<code>no such service: app</code>)</td><td class="">Despliegue web</td><td class="">Reordenado</td><td class="">Mío, evitable</td></tr><tr><td class="">Filtro de privacidad bloqueó un comando con el email</td><td class="">Despliegue web</td><td class="">Lo ejecutó el usuario</td><td class="">Evitable leyendo el email de una variable del usuario</td></tr><tr><td class=""><code>exit 1</code> de <code>lsof</code> sin resultados</td><td class="">Verificación</td><td class="">Sin acción</td><td class="">Falso positivo</td></tr><tr><td class="">Pruebas web lanzadas aunque el despliegue había fallado (error de certificado)</td><td class="">Verificación web</td><td class="">Repetidas después</td><td class="">Mío: faltó cortar al fallar</td></tr><tr><td class="">Interrupción Spot de la VM a las 21:19</td><td class="">Operación</td><td class="">Arrancada a petición</td><td class="">Esperado en Spot</td></tr></tbody></table></div><h2>¿Podrías haber ahorrado tiempo y tokens?</h2><p><b>Sí, sobre todo tiempo: en torno a 20–30 minutos. En dinero el margen es pequeño</b>, del orden de $0,30–0,50. Son estimaciones, no mediciones, y no se suman exactamente porque se solapan. Buena parte del tiempo perdido fue por fallos míos, no tuyos.</p><div class="scroll"><table><thead><tr><th>Cambio</th><th>Tiempo</th><th>Tokens / coste</th><th>Base</th></tr></thead><tbody><tr><td class="">Configurar SSH multiplexado y <code>pipelining</code> desde el principio</td><td class="">15–20 min</td><td class="">unas 8 llamadas, $0,16</td><td class="">Medido: unos 25 s por fichero; la ejecución parada duró unos 10 min y la repetición sin cambios relevantes 7,5 min. El total ahorrable es estimado.</td></tr><tr><td class="">Dar todos los requisitos al principio (Spot, Iowa, app en la VM, uso de 80/443)</td><td class="">3–5 min y retrabajo</td><td class="">2–4 llamadas</td><td class="">Spot/Iowa y la app en la VM llegaron después y obligaron a rehacer specs, Compose y playbook.</td></tr><tr><td class="">Comprobar antes: ADC vigente y email en una variable de entorno (<code>export ACME_EMAIL</code>) antes de abrir Claude</td><td class="">5–7 min de idas y vueltas</td><td class="">4–6 llamadas</td><td class="">Evita el apply fallido y el bloqueo del filtro de privacidad.</td></tr><tr><td class="">Sesión nueva (<code>/clear</code>) al pasar de código a despliegue, usando specs.md como relevo</td><td class="">Ninguno apreciable</td><td class="">≈ 1,4 M tokens de caché, ≈ $0,10–0,20</td><td class="">Estimación: contexto de 88k frente a unos 52k durante las llamadas posteriores.</td></tr><tr><td class="">Desactivar plugins y MCP que no se usan (Vercel, Stripe, marketing, Drive…)</td><td class="">Poco</td><td class="">depende de cuánto baje la base de 43.851 tokens</td><td class="">La base se relee en cada llamada: 2.455.656 tokens, ≈ $0,25. No sé qué parte corresponde a cada plugin.</td></tr><tr><td class="">Probar scripts de verificación con más cuidado (zsh, cortar si falla el paso previo)</td><td class="">1–2 min</td><td class="">2–3 llamadas</td><td class="">Errores míos de scripting.</td></tr></tbody></table></div><h3>Lo que sí compensó</h3><ul><li>Probar contra un Oracle local antes de desplegar: destapó el fallo de las tildes.</li><li>La caché de prompts.</li><li>No usar subagentes, que habrían releído el contexto desde cero.</li><li>Revisar el plan de Terraform y proteger la web con contraseña.</li></ul><h3>Para la próxima vez</h3><ol><li>Un <code>intent.md</code> con región, tipo de VM, qué se publica, con qué autenticación y dónde corre la app.</li><li>Antes de empezar: <code>gcloud auth login</code>, <code>gcloud auth application-default login</code> y exportar las variables personales.</li><li>Una sesión para especificar y programar, otra para desplegar.</li><li>Un <code>CLAUDE.md</code> del proyecto que fije: Ansible con ControlMaster y pipelining, y cortar las verificaciones si falla el despliegue.</li></ol><h3>Coste de generar este informe</h3><p class="mut">Aparte de los totales anteriores. Hasta el momento de generarlo: 5 llamadas, $0,48. La mayor parte fue cargar una guía completa de la API de Claude solo para consultar precios; bastaba con mucho menos.</p><h2>Comandos ejecutados (40 de Bash)</h2><p class="mut">Texto completo, con los emails ocultados. En esta copia se han ocultado las IPs públicas y las rutas locales. No incluye lo que ejecutaste tú con <code>!</code> o en otra terminal.</p><details><summary>1. 20:22:26 · List project and memory files <small>(2 s)</small></summary><pre>find . -not -path &#x27;*/node_modules*&#x27; -not -path &#x27;*/.git/*&#x27; | head -100; ls -la ~/.claude/projects/&lt;sesion&gt;/memory/</pre></details><details><summary>2. 20:22:35 · Check GCP projects and local tool versions <small>(3 s)</small></summary><pre>gcloud projects list --format=&#x27;table(projectId,name)&#x27; 2&gt;&amp;1 | head -20; gcloud config list 2&gt;&amp;1; for t in terraform ansible node docker gcloud; do printf &#x27;%s: &#x27; $t; command -v $t &gt;/dev/null &amp;&amp; $t --version 2&gt;&amp;1 | head -1 || echo no; done; uname -m</pre></details><details><summary>3. 20:23:11 · Back up intent and write refined intent and specs <small>(0 s)</small></summary><pre>cp -n intent.md intent.md.bak
+cat &gt; intent.md &lt;&lt;&#x27;EOF&#x27;
+# Intent: PoC de Oracle AI Database Free en una VM de Google Cloud
+
+## Objetivo
+Demostrar, de extremo a extremo y de forma reproducible, que una aplicación Next.js
+en local puede hacer un CRUD de clientes contra un Oracle Free (última versión) en
+una VM de GCP, usando exclusivamente procedimientos PL/SQL y un túnel SSH.
+
+## Alcance
+- Infraestructura con Terraform en el proyecto GCP `codecrypto-ai`.
+- Configuración con Ansible; Oracle ejecutándose en Docker.
+- VM: 4 vCPU, 8 GB RAM, 50 GB de disco, Ubuntu 22.04.
+- Puertos 80 y 443 abiertos. La base de datos no se expone a internet.
+- Usuario de aplicación, tabla de clientes con 100 registros y CRUD en PL/SQL.
+- Aplicación Next.js en local.
+
+## Fuera de alcance
+Alta disponibilidad, backups, monitorización, CI/CD, despliegue de la app en cloud
+y autenticación de usuarios en la app.
+
+## Éxito
+Desde cero: `terraform apply` + `ansible-playbook` + abrir el túnel + `npm run dev`
+permiten listar, crear, editar y borrar clientes.
+
+Detalle técnico en [specs.md](specs.md).
+EOF
+cat &gt; specs.md &lt;&lt;&#x27;EOF&#x27;
+# Especificaciones: PoC Oracle Free en GCP
+
+Estado: borrador. Los puntos marcados con (?) están pendientes de confirmar.
+
+## 1. Arquitectura
+
+```
+Mac (local)                              GCP: VM Ubuntu
+Next.js :3000 -&gt; localhost:1521 ==SSH==&gt; 127.0.0.1:1521 -&gt; contenedor Oracle Free
+                                  :22    volumen persistente oradata
+```
+
+## 2. Infraestructura (Terraform)
+
+| Recurso | Valor |
+|---|---|
+| Proyecto | `codecrypto-ai` (?) |
+| Región / zona | `europe-southwest1-a` (Madrid) |
+| Máquina | `e2-custom-4-8192` (4 vCPU, 8 GB) |
+| Disco | 50 GB `pd-balanced`, arranque |
+| Imagen | `ubuntu-os-cloud/ubuntu-2204-lts` (?) |
+| Red | VPC y subred propias |
+| IP | Externa estática |
+| Firewall | 80 y 443 desde `0.0.0.0/0`; 22 solo desde la IP pública del operador (?) |
+| Acceso SSH | Clave ed25519 nueva, dedicada a la PoC |
+| Estado | Local (sin backend remoto) |
+
+- Variables: `project_id`, `region`, `zone`, `ssh_public_key_path`, `ssh_allowed_cidr`.
+- Salidas: IP externa, usuario SSH y comando del túnel.
+- Ansible recibe la IP mediante un inventario generado por Terraform.
+- 1521 nunca se abre en el firewall.
+
+## 3. Configuración (Ansible)
+
+1. Paquetes base, 4 GB de swap, actualizaciones de seguridad.
+2. SSH solo con clave; sin login de root ni contraseña.
+3. Docker Engine y plugin Compose desde el repositorio oficial.
+4. `~/docker-stack/` con `docker-compose.yml` y `.env` (permisos 600).
+5. Contraseñas generadas en el servidor con `openssl rand`, solo la primera vez.
+6. Arranque de Oracle y espera hasta que el healthcheck esté `healthy`.
+7. Ejecución de los scripts SQL (usuario, tabla, datos, paquete).
+
+El playbook debe ser idempotente: una segunda ejecución no duplica datos ni cambia contraseñas.
+
+## 4. Base de datos
+
+- Imagen: `container-registry.oracle.com/database/free`, con la versión fijada
+  (el tag exacto se comprueba al implementar; no usar `latest`).
+- Servicio: `FREEPDB1`.
+- Puerto publicado como `127.0.0.1:1521:1521`.
+- Datos en volumen persistente (`/opt/oracle/oradata`), con `restart: unless-stopped`.
+- Límites de la edición Free: 2 CPU, 2 GB de RAM (SGA+PGA) y 12 GB de datos de usuario.
+  La VM pedida va sobrada: Oracle no usará los 4 vCPU ni los 8 GB.
+- La edición Free no tiene soporte ni parches: válida para PoC, no para producción.
+
+### 4.1 Usuario
+`APP_CLIENTES`, propietario del esquema, con `CREATE SESSION`, `CREATE TABLE`,
+`CREATE PROCEDURE`, `CREATE SEQUENCE` y cuota limitada en `USERS`. Sin rol DBA.
+
+### 4.2 Tabla `CLIENTES`
+
+| Columna | Tipo | Reglas |
+|---|---|---|
+| `ID` | `NUMBER` identity | PK |
+| `NOMBRE` | `VARCHAR2(100)` | obligatorio |
+| `APELLIDOS` | `VARCHAR2(150)` | obligatorio |
+| `EMAIL` | `VARCHAR2(200)` | obligatorio, único |
+| `TELEFONO` | `VARCHAR2(20)` | opcional |
+| `CIUDAD` | `VARCHAR2(100)` | opcional |
+| `CREADO_EN` | `TIMESTAMP` | por defecto `SYSTIMESTAMP` |
+| `ACTUALIZADO_EN` | `TIMESTAMP` | lo fija el update |
+
+Carga inicial: 100 clientes ficticios (emails `@example.com`).
+
+### 4.3 Paquete `PKG_CLIENTES`
+
+| Subprograma | Entrada | Salida |
+|---|---|---|
+| `crear` | datos del cliente | `ID` nuevo |
+| `obtener` | `ID` | `SYS_REFCURSOR` |
+| `listar` | búsqueda, página, tamaño | `SYS_REFCURSOR` y total |
+| `actualizar` | `ID` y datos | - |
+| `borrar` | `ID` | - |
+
+- Errores: `-20001` no existe, `-20002` email duplicado, `-20003` datos inválidos.
+- El paquete no hace `COMMIT`; la transacción la controla quien llama.
+
+## 5. Aplicación local (Next.js)
+
+- Next.js (App Router) con TypeScript.
+- Driver `oracledb` en modo thin (no requiere Instant Client).
+- Acceso solo desde el servidor, con pool de conexiones y variables bind.
+- Toda operación pasa por `PKG_CLIENTES`; nada de DML ni `SELECT` directos.
+- Pantallas: listado paginado con búsqueda, alta, edición y borrado con confirmación.
+- Errores `-2000x` mostrados como mensajes comprensibles.
+- `.env.local` (fuera de git): `ORACLE_USER`, `ORACLE_PASSWORD`,
+  `ORACLE_CONNECT_STRING=localhost:1521/FREEPDB1`.
+
+Túnel:
+
+```sh
+ssh -i ~/.ssh/oracle_poc_ed25519 -N -L 1521:127.0.0.1:1521 &lt;usuario&gt;@&lt;ip&gt;
+```
+
+## 6. Puertos 80 y 443 (?)
+
+Se abren en el firewall, pero con el alcance actual ningún servicio escucha en ellos.
+
+## 7. Estructura del repositorio
+
+```
+terraform/  ansible/  sql/  app/  README.md
+```
+
+`.gitignore`: estado y `tfvars` de Terraform, inventario generado, `.env*`.
+
+## 8. Criterios de aceptación
+
+1. `terraform apply` crea la VM con el tamaño especificado.
+2. El playbook termina sin errores y una segunda ejecución no cambia datos ni secretos.
+3. Desde internet, el puerto 1521 no es accesible.
+4. Con el túnel abierto, `SELECT COUNT(*) FROM CLIENTES` devuelve 100 tras la carga.
+5. El CRUD completo funciona desde la app, incluidos los errores de email duplicado.
+6. Los datos sobreviven a un reinicio de la VM.
+7. `terraform destroy` elimina todos los recursos.
+
+## 9. Riesgos y notas
+
+- El soporte estándar de Ubuntu 22.04 termina en 2027 (en pocos meses).
+- La VM y la IP estática generan coste mientras existan: destruir al terminar la PoC.
+- Las credenciales de `gcloud` están caducadas; antes de desplegar:
+  `gcloud auth login` y `gcloud auth application-default login`.
+EOF
+ls</pre></details><details><summary>4. 20:25:52 · Apply answers to specs and intent <small>(1 s)</small></summary><pre>cat &gt; &lt;temporal&gt;tchpad/u.py &lt;&lt;&#x27;EOF&#x27;
+import re
+def sub(f, old, new):
+    s = open(f).read()
+    assert s.count(old) == 1, (f, old)
+    open(f, &quot;w&quot;).write(s.replace(old, new))
+sub(&quot;intent.md&quot;, &quot;- Puertos 80 y 443 abiertos. La base de datos no se expone a internet.&quot;,
+    &quot;- Puertos 80 y 443 abiertos, con Traefik y HTTPS sirviendo una página de prueba.\n- SSH solo desde la IP del operador. La base de datos no se expone a internet.&quot;)
+f = &quot;specs.md&quot;
+sub(f, &quot;Estado: borrador. Los puntos marcados con (?) están pendientes de confirmar.&quot;, &quot;Estado: revisado con las decisiones del 2026-12-03.&quot;)
+sub(f, &quot;                                  :22    volumen persistente oradata&quot;,
+    &quot;                                  :22    volumen persistente oradata\nInternet ======================&gt; :80/:443 -&gt; Traefik -&gt; whoami&quot;)
+sub(f, &quot;`codecrypto-ai` (?)&quot;, &quot;`codecrypto-ai`&quot;)
+sub(f, &quot;`ubuntu-os-cloud/ubuntu-2204-lts` (?)&quot;, &quot;`ubuntu-os-cloud/ubuntu-2204-lts`&quot;)
+sub(f, &quot;22 solo desde la IP pública del operador (?)&quot;, &quot;22 solo desde la IP pública del operador&quot;)
+sub(f, &quot;`ssh_allowed_cidr`.&quot;, &quot;`ssh_allowed_cidr` (IP/32; si cambia, se vuelve a aplicar).&quot;)
+sub(f, &quot;6. Arranque de Oracle y espera&quot;, &quot;6. Arranque de Traefik, `whoami` y Oracle; espera&quot;)
+sub(f, &quot;## 6. Puertos 80 y 443 (?)\n\nSe abren en el firewall, pero con el alcance actual ningún servicio escucha en ellos.&quot;,
+&quot;&quot;&quot;## 6. Traefik y HTTPS (puertos 80 y 443)
+
+- Traefik v3 en el mismo Compose, con versión fijada y enrutado por labels.
+- Página de prueba: `whoami` en `https://whoami.&lt;ip&gt;.sslip.io`.
+- Certificado de Let&#x27;s Encrypt por HTTP-01; el 80 redirige a HTTPS.
+- Certificados persistidos (`acme.json`, permisos 600). Probar primero con el CA de staging.
+- Email de ACME como variable de Ansible, no versionado.
+- Dashboard de Traefik desactivado; `exposedByDefault=false`; socket de Docker en solo lectura.
+- Traefik y Oracle en redes Docker separadas: Oracle no se enruta por Traefik.&quot;&quot;&quot;)
+sub(f, &quot;7. `terraform destroy` elimina todos los recursos.&quot;,
+    &quot;7. `https://whoami.&lt;ip&gt;.sslip.io` responde con certificado válido y `http` redirige a `https`.\n8. `terraform destroy` elimina todos los recursos.&quot;)
+sub(f, &quot;El soporte estándar de Ubuntu 22.04 termina en 2027 (en pocos meses).&quot;,
+    &quot;El soporte estándar de Ubuntu 22.04 termina en 2027; se mantiene por requisito.&quot;)
+EOF
+python3 -I &lt;temporal&gt;tchpad/u.py &amp;&amp; grep -n &quot;(?)&quot; specs.md; cat intent.md</pre></details><details><summary>5. 20:26:59 · Change specs to Spot VM in Iowa <small>(1 s)</small></summary><pre>cat &gt; &lt;temporal&gt;tchpad/s.py &lt;&lt;&#x27;EOF&#x27;
+def sub(f, old, new):
+    s = open(f).read()
+    assert s.count(old) == 1, (f, old)
+    open(f, &quot;w&quot;).write(s.replace(old, new))
+sub(&quot;intent.md&quot;, &quot;- VM: 4 vCPU, 8 GB RAM, 50 GB de disco, Ubuntu 22.04.&quot;,
+    &quot;- VM Spot en Iowa (`us-central1`): 4 vCPU, 8 GB RAM, 50 GB de disco, Ubuntu 22.04.&quot;)
+f = &quot;specs.md&quot;
+sub(f, &quot;`europe-southwest1-a` (Madrid)&quot;, &quot;`us-central1-a` (Iowa)&quot;)
+sub(f, &quot;| Disco | 50 GB&quot;, &quot;| Aprovisionamiento | Spot; al ser interrumpida se detiene (`STOP`), no se borra |\n| Disco | 50 GB&quot;)
+sub(f, &quot;- 1521 nunca se abre en el firewall.\n&quot;, &quot;&quot;&quot;- 1521 nunca se abre en el firewall.
+
+### 2.1 VM Spot
+
+- `scheduling`: `provisioning_model = &quot;SPOT&quot;`, `preemptible = true`,
+  `automatic_restart = false`, `on_host_maintenance = &quot;TERMINATE&quot;`,
+  `instance_termination_action = &quot;STOP&quot;`.
+- Google puede interrumpirla en cualquier momento, con unos 30 segundos de aviso.
+- Disco, datos e IP estática se conservan. No vuelve a arrancar sola; para reanudar:
+  `gcloud compute instances start &lt;vm&gt; --zone us-central1-a --project codecrypto-ai`.
+- Al arrancar, Docker levanta los contenedores (`restart: unless-stopped`). Hay que reabrir el túnel.
+- Compose usa `stop_grace_period: 30s` en Oracle; un corte puede forzar recuperación al arrancar.
+- La app debe mostrar un error claro si la base de datos no está disponible.
+- Si no hay capacidad Spot en la zona, se cambia la variable `zone` (b, c o f).
+&quot;&quot;&quot;)
+sub(f, &quot;6. Los datos sobreviven a un reinicio de la VM.&quot;,
+    &quot;6. Los datos confirmados sobreviven a una parada y arranque de la VM (como en una interrupción Spot).&quot;)
+sub(f, &quot;- La VM y la IP estática&quot;, &quot;- Spot no tiene SLA: no usarla para una demo que no admita cortes.\n- Con la VM en Iowa, cada viaje desde España añade del orden de 100 ms o más.\n- Con la VM detenida, el disco y la IP siguen facturando.\n- La VM y la IP estática&quot;)
+EOF
+python3 -I &lt;temporal&gt;tchpad/s.py &amp;&amp; grep -nE &quot;Iowa|Spot|us-central|europe&quot; intent.md specs.md</pre></details><details><summary>6. 20:32:49 · Check image tags, Docker resources and package versions <small>(9 s)</small></summary><pre>cd &lt;temporal&gt;tchpad
+I=container-registry.oracle.com/database/free
+curl -s &quot;https://container-registry.oracle.com/v2/database/free/tags/list&quot; | head -c 600; echo
+T=$(curl -s &quot;https://container-registry.oracle.com/auth?service=Oracle%20Registry&amp;scope=repository:database/free:pull&quot; | python3 -I -c &#x27;import sys,json;print(json.load(sys.stdin).get(&quot;token&quot;,&quot;&quot;))&#x27; 2&gt;/dev/null)
+curl -s -H &quot;Authorization: Bearer $T&quot; https://container-registry.oracle.com/v2/database/free/tags/list | head -c 1500; echo
+docker info --format &#x27;{{.ServerVersion}} mem={{.MemTotal}} cpus={{.NCPU}}&#x27;; docker images --format &#x27;{{.Repository}}:{{.Tag}}&#x27; | grep -iE &#x27;oracle|traefik|whoami&#x27;; df -h /Users | tail -1
+for p in next react react-dom oracledb typescript @types/oracledb @types/react @types/node @types/react-dom; do echo &quot;$p $(npm view $p version)&quot;; done
+curl -s https://api.github.com/repos/traefik/traefik/releases/latest | grep tag_name
+curl -s https://api.github.com/repos/traefik/whoami/releases/latest | grep tag_name</pre></details><details><summary>7. 20:34:07 · Write Terraform, Ansible and SQL files <small>(0 s)</small></summary><pre>mkdir -p terraform ansible/templates sql
+cat &gt; .gitignore &lt;&lt;&#x27;EOF&#x27;
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+ansible/inventory.ini
+.env*
+!.env.example
+node_modules/
+.next/
+next-env.d.ts
+*.bak
+EOF
+
+cat &gt; terraform/versions.tf &lt;&lt;&#x27;EOF&#x27;
+terraform {
+  required_version = &quot;&gt;= 1.9&quot;
+
+  required_providers {
+    google = {
+      source  = &quot;hashicorp/google&quot;
+      version = &quot;~&gt; 7.0&quot;
+    }
+    local = {
+      source  = &quot;hashicorp/local&quot;
+      version = &quot;~&gt; 2.5&quot;
+    }
+  }
+}
+
+provider &quot;google&quot; {
+  project = var.project_id
+  region  = var.region
+  zone    = var.zone
+}
+EOF
+
+cat &gt; terraform/variables.tf &lt;&lt;&#x27;EOF&#x27;
+variable &quot;project_id&quot; {
+  type    = string
+  default = &quot;codecrypto-ai&quot;
+}
+
+variable &quot;region&quot; {
+  type    = string
+  default = &quot;us-central1&quot;
+}
+
+variable &quot;zone&quot; {
+  type    = string
+  default = &quot;us-central1-a&quot;
+}
+
+variable &quot;name&quot; {
+  type    = string
+  default = &quot;oracle-poc&quot;
+}
+
+variable &quot;ssh_user&quot; {
+  type    = string
+  default = &quot;poc&quot;
+}
+
+variable &quot;ssh_public_key_path&quot; {
+  type    = string
+  default = &quot;~/.ssh/oracle_poc_ed25519.pub&quot;
+}
+
+variable &quot;ssh_private_key_path&quot; {
+  type    = string
+  default = &quot;~/.ssh/oracle_poc_ed25519&quot;
+}
+
+variable &quot;ssh_allowed_cidr&quot; {
+  type        = string
+  description = &quot;IP pública del operador en formato x.x.x.x/32&quot;
+
+  validation {
+    condition     = can(cidrhost(var.ssh_allowed_cidr, 0)) &amp;&amp; endswith(var.ssh_allowed_cidr, &quot;/32&quot;)
+    error_message = &quot;ssh_allowed_cidr debe ser una única IP: x.x.x.x/32.&quot;
+  }
+}
+EOF
+
+cat &gt; terraform/main.tf &lt;&lt;&#x27;EOF&#x27;
+resource &quot;google_project_service&quot; &quot;compute&quot; {
+  service            = &quot;compute.googleapis.com&quot;
+  disable_on_destroy = false
+}
+
+resource &quot;google_compute_network&quot; &quot;vpc&quot; {
+  name                    = &quot;${var.name}-vpc&quot;
+  auto_create_subnetworks = false
+  depends_on              = [google_project_service.compute]
+}
+
+resource &quot;google_compute_subnetwork&quot; &quot;subnet&quot; {
+  name          = &quot;${var.name}-subnet&quot;
+  network       = google_compute_network.vpc.id
+  region        = var.region
+  ip_cidr_range = &quot;10.10.0.0/24&quot;
+}
+
+resource &quot;google_compute_firewall&quot; &quot;web&quot; {
+  name          = &quot;${var.name}-web&quot;
+  network       = google_compute_network.vpc.id
+  source_ranges = [&quot;0.0.0.0/0&quot;]
+  target_tags   = [var.name]
+
+  allow {
+    protocol = &quot;tcp&quot;
+    ports    = [&quot;80&quot;, &quot;443&quot;]
+  }
+}
+
+resource &quot;google_compute_firewall&quot; &quot;ssh&quot; {
+  name          = &quot;${var.name}-ssh&quot;
+  network       = google_compute_network.vpc.id
+  source_ranges = [var.ssh_allowed_cidr]
+  target_tags   = [var.name]
+
+  allow {
+    protocol = &quot;tcp&quot;
+    ports    = [&quot;22&quot;]
+  }
+}
+
+resource &quot;google_compute_address&quot; &quot;ip&quot; {
+  name       = &quot;${var.name}-ip&quot;
+  region     = var.region
+  depends_on = [google_project_service.compute]
+}
+
+resource &quot;google_compute_instance&quot; &quot;vm&quot; {
+  name         = var.name
+  machine_type = &quot;e2-custom-4-8192&quot;
+  zone         = var.zone
+  tags         = [var.name]
+
+  boot_disk {
+    initialize_params {
+      image = &quot;ubuntu-os-cloud/ubuntu-2204-lts&quot;
+      size  = 50
+      type  = &quot;pd-balanced&quot;
+    }
+  }
+
+  network_interface {
+    subnetwork = google_compute_subnetwork.subnet.id
+
+    access_config {
+      nat_ip = google_compute_address.ip.address
+    }
+  }
+
+  scheduling {
+    provisioning_model          = &quot;SPOT&quot;
+    preemptible                 = true
+    automatic_restart           = false
+    on_host_maintenance         = &quot;TERMINATE&quot;
+    instance_termination_action = &quot;STOP&quot;
+  }
+
+  metadata = {
+    ssh-keys               = &quot;${var.ssh_user}:${trimspace(file(pathexpand(var.ssh_public_key_path)))}&quot;
+    enable-oslogin         = &quot;FALSE&quot;
+    block-project-ssh-keys = &quot;TRUE&quot;
+  }
+
+  lifecycle {
+    # Una versión nueva de la imagen no debe recrear la VM y borrar los datos.
+    ignore_changes = [boot_disk[0].initialize_params[0].image]
+  }
+}
+
+resource &quot;local_file&quot; &quot;inventory&quot; {
+  filename        = &quot;${path.module}/../ansible/inventory.ini&quot;
+  file_permission = &quot;0600&quot;
+  content         = &lt;&lt;-EOT
+    [oracle]
+    ${google_compute_address.ip.address} ansible_user=${var.ssh_user} ansible_ssh_private_key_file=${var.ssh_private_key_path}
+  EOT
+}
+EOF
+
+cat &gt; terraform/outputs.tf &lt;&lt;&#x27;EOF&#x27;
+output &quot;ip&quot; {
+  value = google_compute_address.ip.address
+}
+
+output &quot;tunel_ssh&quot; {
+  value = &quot;ssh -i ${var.ssh_private_key_path} -N -L 1521:127.0.0.1:1521 ${var.ssh_user}@${google_compute_address.ip.address}&quot;
+}
+
+output &quot;arrancar_vm&quot; {
+  value = &quot;gcloud compute instances start ${var.name} --zone ${var.zone} --project ${var.project_id}&quot;
+}
+
+output &quot;whoami_url&quot; {
+  value = &quot;https://whoami.${google_compute_address.ip.address}.sslip.io&quot;
+}
+EOF
+
+cat &gt; terraform/terraform.tfvars.example &lt;&lt;&#x27;EOF&#x27;
+# Copiar a terraform.tfvars. Tu IP: curl -4 https://ifconfig.me
+ssh_allowed_cidr = &quot;203.0.113.10/32&quot;
+EOF
+
+cat &gt; ansible/ansible.cfg &lt;&lt;&#x27;EOF&#x27;
+[defaults]
+inventory = inventory.ini
+interpreter_python = auto_silent
+
+[ssh_connection]
+ssh_args = -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30
+EOF
+
+cat &gt; ansible/templates/docker-compose.yml.j2 &lt;&lt;&#x27;EOF&#x27;
+name: oracle-poc
+
+services:
+  oracle:
+    image: container-registry.oracle.com/database/free:&lt;ip&gt;
+    container_name: oracle
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      ORACLE_PWD: ${ORACLE_PWD}
+    ports:
+      - &quot;127.0.0.1:1521:1521&quot;
+    volumes:
+      - oradata:/opt/oracle/oradata
+    networks: [db]
+
+  traefik:
+    image: traefik:v3.8.0
+    restart: unless-stopped
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=oracle-poc_web
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.le.acme.email={{ acme_email }}
+      - --certificatesresolvers.le.acme.storage=/acme/{{ &#x27;staging&#x27; if acme_staging | bool else &#x27;prod&#x27; }}.json
+      - --certificatesresolvers.le.acme.httpchallenge.entrypoint=web
+{% if acme_staging | bool %}
+      - --certificatesresolvers.le.acme.caserver=https://acme-staging-v02.api.letsencrypt.org/directory
+{% endif %}
+    ports:
+      - &quot;80:80&quot;
+      - &quot;443:443&quot;
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - acme:/acme
+    networks: [web]
+
+  whoami:
+    image: traefik/whoami:v1.12.0
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.whoami.rule=Host(`whoami.{{ inventory_hostname }}.sslip.io`)
+      - traefik.http.routers.whoami.entrypoints=websecure
+      - traefik.http.routers.whoami.tls.certresolver=le
+    networks: [web]
+
+volumes:
+  oradata:
+  acme:
+
+networks:
+  web:
+  db:
+EOF
+
+cat &gt; ansible/playbook.yml &lt;&lt;&#x27;EOF&#x27;
+- name: Configurar la VM de la PoC Oracle
+  hosts: oracle
+  become: true
+
+  vars:
+    acme_email: &quot;{{ lookup(&#x27;env&#x27;, &#x27;ACME_EMAIL&#x27;) }}&quot;
+    acme_staging: true
+    stack_dir: &quot;/home/{{ ansible_user }}/docker-stack&quot;
+
+  pre_tasks:
+    - name: Comprobar el email de ACME
+      ansible.builtin.assert:
+        that: acme_email | length &gt; 0
+        fail_msg: &quot;Define ACME_EMAIL en el entorno o pasa -e acme_email=...&quot;
+
+    - name: Esperar a que termine cloud-init
+      ansible.builtin.command: cloud-init status --wait
+      changed_when: false
+
+  tasks:
+    - name: Paquetes base
+      ansible.builtin.apt:
+        name: [ca-certificates, curl, openssl, unattended-upgrades]
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Crear swap de 4 GB
+      ansible.builtin.shell: |
+        set -e
+        fallocate -l 4G /swapfile
+        chmod 600 /swapfile
+        mkswap /swapfile
+        swapon /swapfile
+      args:
+        creates: /swapfile
+
+    - name: Swap persistente
+      ansible.builtin.lineinfile:
+        path: /etc/fstab
+        line: &quot;/swapfile none swap sw 0 0&quot;
+
+    - name: SSH solo con clave y sin root
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/00-poc.conf
+        mode: &quot;0644&quot;
+        content: |
+          PasswordAuthentication no
+          KbdInteractiveAuthentication no
+          PermitRootLogin no
+        validate: sshd -t -f %s
+      notify: Recargar SSH
+
+    - name: Directorio de claves APT
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: &quot;0755&quot;
+
+    - name: Clave del repositorio de Docker
+      ansible.builtin.get_url:
+        url: https://download.docker.com/linux/ubuntu/gpg
+        dest: /etc/apt/keyrings/docker.asc
+        mode: &quot;0644&quot;
+
+    - name: Repositorio de Docker
+      ansible.builtin.apt_repository:
+        repo: &gt;-
+          deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc]
+          https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable
+        filename: docker
+
+    - name: Instalar Docker
+      ansible.builtin.apt:
+        name: [docker-ce, docker-ce-cli, containerd.io, docker-compose-plugin]
+        update_cache: true
+
+    - name: Docker activo al arrancar
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Directorios del stack
+      ansible.builtin.file:
+        path: &quot;{{ item }}&quot;
+        state: directory
+        owner: root
+        group: root
+        mode: &quot;0750&quot;
+      loop:
+        - &quot;{{ stack_dir }}&quot;
+        - &quot;{{ stack_dir }}/sql&quot;
+
+    - name: Generar contraseñas (solo la primera vez)
+      ansible.builtin.shell: |
+        set -e
+        umask 077
+        printf &#x27;ORACLE_PWD=Ora_%s\nAPP_PASSWORD=App_%s\n&#x27; \
+          &quot;$(openssl rand -hex 12)&quot; &quot;$(openssl rand -hex 12)&quot; &gt; .env
+      args:
+        chdir: &quot;{{ stack_dir }}&quot;
+        creates: &quot;{{ stack_dir }}/.env&quot;
+
+    - name: Docker Compose
+      ansible.builtin.template:
+        src: templates/docker-compose.yml.j2
+        dest: &quot;{{ stack_dir }}/docker-compose.yml&quot;
+        mode: &quot;0640&quot;
+        backup: true
+
+    - name: Copiar scripts SQL
+      ansible.builtin.copy:
+        src: &quot;{{ item }}&quot;
+        dest: &quot;{{ stack_dir }}/sql/&quot;
+        mode: &quot;0640&quot;
+      with_fileglob:
+        - &quot;../sql/*&quot;
+
+    - name: Arrancar el stack y esperar a Oracle (la primera vez tarda)
+      ansible.builtin.command: docker compose up -d --wait --wait-timeout 1800
+      args:
+        chdir: &quot;{{ stack_dir }}&quot;
+      register: compose
+      changed_when: &quot;&#x27;Started&#x27; in compose.stderr or &#x27;Created&#x27; in compose.stderr&quot;
+
+    - name: Crear usuario, tabla, datos y paquete
+      ansible.builtin.shell: |
+        set -a
+        . ./.env
+        set +a
+        bash sql/aplicar.sh oracle
+      args:
+        chdir: &quot;{{ stack_dir }}&quot;
+      changed_when: false
+
+  handlers:
+    - name: Recargar SSH
+      ansible.builtin.service:
+        name: ssh
+        state: reloaded
+EOF
+
+cat &gt; sql/aplicar.sh &lt;&lt;&#x27;EOF&#x27;
+#!/usr/bin/env bash
+# Uso: APP_PASSWORD=... aplicar.sh [contenedor]
+set -euo pipefail
+cd &quot;$(dirname &quot;$0&quot;)&quot;
+CONTENEDOR=&quot;${1:-oracle}&quot;
+: &quot;${APP_PASSWORD:?falta APP_PASSWORD}&quot;
+
+# Las contraseñas van por stdin para que no aparezcan en la lista de procesos.
+sql() { docker exec -i &quot;$CONTENEDOR&quot; sqlplus -S -L /nolog; }
+
+cabecera() {
+  printf &#x27;WHENEVER OSERROR EXIT FAILURE\nWHENEVER SQLERROR EXIT FAILURE\nSET SQLBLANKLINES ON\nSET VERIFY OFF\n&#x27;
+}
+
+{
+  cabecera
+  printf &#x27;CONNECT / AS SYSDBA\nALTER SESSION SET CONTAINER = FREEPDB1;\n&#x27;
+  printf &#x27;DEFINE app_password = &quot;%s&quot;\n&#x27; &quot;$APP_PASSWORD&quot;
+  cat 01_usuario.sql
+  printf &#x27;\nEXIT\n&#x27;
+} | sql
+
+{
+  cabecera
+  printf &#x27;CONNECT app_clientes/&quot;%s&quot;@//localhost:1521/FREEPDB1\nSET DEFINE OFF\n&#x27; &quot;$APP_PASSWORD&quot;
+  cat 02_tabla.sql 03_datos.sql 04_paquete.sql
+  printf &#x27;\nEXIT\n&#x27;
+} | sql
+EOF
+chmod +x sql/aplicar.sh
+
+cat &gt; sql/01_usuario.sql &lt;&lt;&#x27;EOF&#x27;
+DECLARE
+  v_existe NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO v_existe FROM dba_users WHERE username = &#x27;APP_CLIENTES&#x27;;
+  IF v_existe = 0 THEN
+    EXECUTE IMMEDIATE &#x27;CREATE USER app_clientes IDENTIFIED BY &quot;&amp;app_password&quot; &#x27;
+      || &#x27;DEFAULT TABLESPACE users QUOTA 500M ON users&#x27;;
+  END IF;
+END;
+/
+GRANT CREATE SESSION, CREATE TABLE, CREATE PROCEDURE, CREATE SEQUENCE TO app_clientes;
+EOF
+
+cat &gt; sql/02_tabla.sql &lt;&lt;&#x27;EOF&#x27;
+CREATE TABLE IF NOT EXISTS clientes (
+  id             NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  nombre         VARCHAR2(100 CHAR) NOT NULL,
+  apellidos      VARCHAR2(150 CHAR) NOT NULL,
+  email          VARCHAR2(200 CHAR) NOT NULL CONSTRAINT clientes_email_uk UNIQUE,
+  telefono       VARCHAR2(20 CHAR),
+  ciudad         VARCHAR2(100 CHAR),
+  creado_en      TIMESTAMP DEFAULT SYSTIMESTAMP NOT NULL,
+  actualizado_en TIMESTAMP
+);
+
+-- Marca de la carga inicial: evita recargar aunque se borren todos los clientes.
+CREATE TABLE IF NOT EXISTS carga_inicial (
+  hecha_en TIMESTAMP NOT NULL
+);
+EOF
+
+cat &gt; sql/03_datos.sql &lt;&lt;&#x27;EOF&#x27;
+DECLARE
+  TYPE t_lista IS TABLE OF VARCHAR2(50 CHAR);
+  v_nombres   t_lista := t_lista(&#x27;Ana&#x27;, &#x27;Luis&#x27;, &#x27;Marta&#x27;, &#x27;Carlos&#x27;, &#x27;Lucía&#x27;, &#x27;Javier&#x27;, &#x27;Elena&#x27;, &#x27;Pablo&#x27;, &#x27;Sara&#x27;, &#x27;Diego&#x27;);
+  v_apellidos t_lista := t_lista(&#x27;García&#x27;, &#x27;López&#x27;, &#x27;Martínez&#x27;, &#x27;Sánchez&#x27;, &#x27;Pérez&#x27;, &#x27;Gómez&#x27;, &#x27;Ruiz&#x27;, &#x27;Díaz&#x27;, &#x27;Moreno&#x27;, &#x27;Álvarez&#x27;);
+  v_ciudades  t_lista := t_lista(&#x27;Madrid&#x27;, &#x27;Barcelona&#x27;, &#x27;Valencia&#x27;, &#x27;Sevilla&#x27;, &#x27;Bilbao&#x27;, &#x27;Málaga&#x27;, &#x27;Zaragoza&#x27;);
+  v_hecha     NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO v_hecha FROM carga_inicial;
+  IF v_hecha &gt; 0 THEN
+    RETURN;
+  END IF;
+
+  FOR i IN 0 .. 99 LOOP
+    INSERT INTO clientes (nombre, apellidos, email, telefono, ciudad)
+    VALUES (
+      v_nombres(MOD(i, 10) + 1),
+      v_apellidos(TRUNC(i / 10) + 1) || &#x27; &#x27; || v_apellidos(MOD(i + 3, 10) + 1),
+      &#x27;cliente&#x27; || TO_CHAR(i + 1, &#x27;FM000&#x27;) || &#x27;@example.com&#x27;,
+      &#x27;600000&#x27; || TO_CHAR(i + 1, &#x27;FM000&#x27;),
+      v_ciudades(MOD(i, 7) + 1)
+    );
+  END LOOP;
+
+  INSERT INTO carga_inicial VALUES (SYSTIMESTAMP);
+  COMMIT;
+END;
+/
+EOF
+
+cat &gt; sql/04_paquete.sql &lt;&lt;&#x27;EOF&#x27;
+CREATE OR REPLACE PACKAGE pkg_clientes AS
+  -- -20001 no existe, -20002 email duplicado, -20003 datos inválidos.
+  -- Ningún subprograma hace COMMIT.
+  PROCEDURE crear(
+    p_nombre IN VARCHAR2, p_apellidos IN VARCHAR2, p_email IN VARCHAR2,
+    p_telefono IN VARCHAR2, p_ciudad IN VARCHAR2, p_id OUT NUMBER);
+
+  PROCEDURE obtener(p_id IN NUMBER, p_cursor OUT SYS_REFCURSOR);
+
+  PROCEDURE listar(
+    p_busqueda IN VARCHAR2, p_pagina IN NUMBER, p_tamano IN NUMBER,
+    p_cursor OUT SYS_REFCURSOR, p_total OUT NUMBER);
+
+  PROCEDURE actualizar(
+    p_id IN NUMBER, p_nombre IN VARCHAR2, p_apellidos IN VARCHAR2,
+    p_email IN VARCHAR2, p_telefono IN VARCHAR2, p_ciudad IN VARCHAR2);
+
+  PROCEDURE borrar(p_id IN NUMBER);
+END pkg_clientes;
+/
+
+CREATE OR REPLACE PACKAGE BODY pkg_clientes AS
+  e_demasiado_largo EXCEPTION;
+  PRAGMA EXCEPTION_INIT(e_demasiado_largo, -12899);
+
+  PROCEDURE validar(p_nombre IN VARCHAR2, p_apellidos IN VARCHAR2, p_email IN VARCHAR2) IS
+  BEGIN
+    IF TRIM(p_nombre) IS NULL OR TRIM(p_apellidos) IS NULL OR TRIM(p_email) IS NULL THEN
+      RAISE_APPLICATION_ERROR(-20003, &#x27;Nombre, apellidos y email son obligatorios&#x27;);
+    END IF;
+    IF NOT REGEXP_LIKE(TRIM(p_email), &#x27;^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$&#x27;) THEN
+      RAISE_APPLICATION_ERROR(-20003, &#x27;El email no es válido&#x27;);
+    END IF;
+  END validar;
+
+  PROCEDURE comprobar_afectadas IS
+  BEGIN
+    IF SQL%ROWCOUNT = 0 THEN
+      RAISE_APPLICATION_ERROR(-20001, &#x27;El cliente no existe&#x27;);
+    END IF;
+  END comprobar_afectadas;
+
+  PROCEDURE crear(
+    p_nombre IN VARCHAR2, p_apellidos IN VARCHAR2, p_email IN VARCHAR2,
+    p_telefono IN VARCHAR2, p_ciudad IN VARCHAR2, p_id OUT NUMBER) IS
+  BEGIN
+    validar(p_nombre, p_apellidos, p_email);
+    INSERT INTO clientes (nombre, apellidos, email, telefono, ciudad)
+    VALUES (TRIM(p_nombre), TRIM(p_apellidos), LOWER(TRIM(p_email)),
+            TRIM(p_telefono), TRIM(p_ciudad))
+    RETURNING id INTO p_id;
+  EXCEPTION
+    WHEN DUP_VAL_ON_INDEX THEN
+      RAISE_APPLICATION_ERROR(-20002, &#x27;Ya existe un cliente con ese email&#x27;);
+    WHEN e_demasiado_largo THEN
+      RAISE_APPLICATION_ERROR(-20003, &#x27;Algún campo es demasiado largo&#x27;);
+  END crear;
+
+  PROCEDURE obtener(p_id IN NUMBER, p_cursor OUT SYS_REFCURSOR) IS
+    v_existe NUMBER;
+  BEGIN
+    SELECT COUNT(*) INTO v_existe FROM clientes WHERE id = p_id;
+    IF v_existe = 0 THEN
+      RAISE_APPLICATION_ERROR(-20001, &#x27;El cliente no existe&#x27;);
+    END IF;
+    OPEN p_cursor FOR
+      SELECT id, nombre, apellidos, email, telefono, ciudad
+        FROM clientes
+       WHERE id = p_id;
+  END obtener;
+
+  PROCEDURE listar(
+    p_busqueda IN VARCHAR2, p_pagina IN NUMBER, p_tamano IN NUMBER,
+    p_cursor OUT SYS_REFCURSOR, p_total OUT NUMBER) IS
+    v_patron VARCHAR2(1000 CHAR);
+    v_tamano PLS_INTEGER := LEAST(GREATEST(NVL(p_tamano, 10), 1), 100);
+    v_salto  NUMBER := (GREATEST(NVL(p_pagina, 1), 1) - 1) * v_tamano;
+  BEGIN
+    -- % y _ escritos por el usuario se buscan literalmente.
+    v_patron := &#x27;%&#x27; || REPLACE(REPLACE(REPLACE(
+                  LOWER(TRIM(SUBSTR(p_busqueda, 1, 200))),
+                  &#x27;\&#x27;, &#x27;\\&#x27;), &#x27;%&#x27;, &#x27;\%&#x27;), &#x27;_&#x27;, &#x27;\_&#x27;) || &#x27;%&#x27;;
+
+    SELECT COUNT(*) INTO p_total
+      FROM clientes
+     WHERE LOWER(nombre || &#x27; &#x27; || apellidos || &#x27; &#x27; || email || &#x27; &#x27; || ciudad)
+           LIKE v_patron ESCAPE &#x27;\&#x27;;
+
+    OPEN p_cursor FOR
+      SELECT id, nombre, apellidos, email, telefono, ciudad
+        FROM clientes
+       WHERE LOWER(nombre || &#x27; &#x27; || apellidos || &#x27; &#x27; || email || &#x27; &#x27; || ciudad)
+             LIKE v_patron ESCAPE &#x27;\&#x27;
+       ORDER BY id DESC
+      OFFSET v_salto ROWS FETCH NEXT v_tamano ROWS ONLY;
+  END listar;
+
+  PROCEDURE actualizar(
+    p_id IN NUMBER, p_nombre IN VARCHAR2, p_apellidos IN VARCHAR2,
+    p_email IN VARCHAR2, p_telefono IN VARCHAR2, p_ciudad IN VARCHAR2) IS
+  BEGIN
+    validar(p_nombre, p_apellidos, p_email);
+    UPDATE clientes
+       SET nombre = TRIM(p_nombre),
+           apellidos = TRIM(p_apellidos),
+           email = LOWER(TRIM(p_email)),
+           telefono = TRIM(p_telefono),
+           ciudad = TRIM(p_ciudad),
+           actualizado_en = SYSTIMESTAMP
+     WHERE id = p_id;
+    comprobar_afectadas;
+  EXCEPTION
+    WHEN DUP_VAL_ON_INDEX THEN
+      RAISE_APPLICATION_ERROR(-20002, &#x27;Ya existe un cliente con ese email&#x27;);
+    WHEN e_demasiado_largo THEN
+      RAISE_APPLICATION_ERROR(-20003, &#x27;Algún campo es demasiado largo&#x27;);
+  END actualizar;
+
+  PROCEDURE borrar(p_id IN NUMBER) IS
+  BEGIN
+    DELETE FROM clientes WHERE id = p_id;
+    comprobar_afectadas;
+  END borrar;
+END pkg_clientes;
+/
+
+-- sqlplus no falla ante errores de compilación; se comprueban aquí.
+DECLARE
+  v_errores NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO v_errores FROM user_errors WHERE name = &#x27;PKG_CLIENTES&#x27;;
+  IF v_errores &gt; 0 THEN
+    RAISE_APPLICATION_ERROR(-20999, &#x27;PKG_CLIENTES tiene errores de compilación&#x27;);
+  END IF;
+END;
+/
+EOF</pre></details><details><summary>8. 20:34:39 · Write Next.js app, then build and validate everything <small>(20 s)</small></summary><pre>mkdir -p &#x27;app/app/clientes/nuevo&#x27; &#x27;app/app/clientes/[id]&#x27; app/lib &amp;&amp; cd app
+cat &gt; package.json &lt;&lt;&#x27;EOF&#x27;
+{
+  &quot;name&quot;: &quot;oracle-poc-app&quot;,
+  &quot;private&quot;: true,
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;next dev -H 127.0.0.1&quot;,
+    &quot;build&quot;: &quot;next build&quot;,
+    &quot;start&quot;: &quot;next start -H 127.0.0.1&quot;,
+    &quot;typecheck&quot;: &quot;tsc --noEmit&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;next&quot;: &quot;16.5.0&quot;,
+    &quot;oracledb&quot;: &quot;26.1.0&quot;,
+    &quot;react&quot;: &quot;19.3.1&quot;,
+    &quot;react-dom&quot;: &quot;19.3.1&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;@types/node&quot;: &quot;^24&quot;,
+    &quot;@types/oracledb&quot;: &quot;26.0.1&quot;,
+    &quot;@types/react&quot;: &quot;19.3.3&quot;,
+    &quot;@types/react-dom&quot;: &quot;19.3.0&quot;,
+    &quot;typescript&quot;: &quot;^5.9&quot;
+  }
+}
+EOF
+cat &gt; tsconfig.json &lt;&lt;&#x27;EOF&#x27;
+{
+  &quot;compilerOptions&quot;: {
+    &quot;target&quot;: &quot;ES2022&quot;,
+    &quot;lib&quot;: [&quot;dom&quot;, &quot;dom.iterable&quot;, &quot;esnext&quot;],
+    &quot;strict&quot;: true,
+    &quot;noEmit&quot;: true,
+    &quot;module&quot;: &quot;esnext&quot;,
+    &quot;moduleResolution&quot;: &quot;bundler&quot;,
+    &quot;jsx&quot;: &quot;react-jsx&quot;,
+    &quot;esModuleInterop&quot;: true,
+    &quot;resolveJsonModule&quot;: true,
+    &quot;isolatedModules&quot;: true,
+    &quot;skipLibCheck&quot;: true,
+    &quot;incremental&quot;: false,
+    &quot;plugins&quot;: [{ &quot;name&quot;: &quot;next&quot; }],
+    &quot;paths&quot;: { &quot;@/*&quot;: [&quot;./*&quot;] }
+  },
+  &quot;include&quot;: [&quot;next-env.d.ts&quot;, &quot;**/*.ts&quot;, &quot;**/*.tsx&quot;, &quot;.next/types/**/*.ts&quot;, &quot;.next/dev/types/**/*.ts&quot;],
+  &quot;exclude&quot;: [&quot;node_modules&quot;]
+}
+EOF
+cat &gt; .env.example &lt;&lt;&#x27;EOF&#x27;
+# Copiar a .env.local. La contraseña es APP_PASSWORD en ~/docker-stack/.env de la VM.
+ORACLE_USER=app_clientes
+ORACLE_PASSWORD=
+ORACLE_CONNECT_STRING=localhost:1521/FREEPDB1
+EOF
+cat &gt; lib/db.ts &lt;&lt;&#x27;EOF&#x27;
+import &quot;server-only&quot;;
+import oracledb from &quot;oracledb&quot;;
+
+const global_ = globalThis as unknown as { oraclePool?: Promise&lt;oracledb.Pool&gt; };
+
+function pool() {
+  if (!global_.oraclePool) {
+    const { ORACLE_USER, ORACLE_PASSWORD, ORACLE_CONNECT_STRING } = process.env;
+    if (!ORACLE_USER || !ORACLE_PASSWORD || !ORACLE_CONNECT_STRING) {
+      throw new Error(&quot;Faltan las variables ORACLE_* en .env.local&quot;);
+    }
+    global_.oraclePool = oracledb
+      .createPool({
+        user: ORACLE_USER,
+        password: ORACLE_PASSWORD,
+        connectString: ORACLE_CONNECT_STRING,
+        poolMin: 0,
+        poolMax: 4,
+        queueTimeout: 10_000,
+        connectTimeout: 10,
+      })
+      .catch((error) =&gt; {
+        global_.oraclePool = undefined;
+        throw error;
+      });
+  }
+  return global_.oraclePool;
+}
+
+export async function conConexion&lt;T&gt;(fn: (c: oracledb.Connection) =&gt; Promise&lt;T&gt;): Promise&lt;T&gt; {
+  const conexion = await (await pool()).getConnection();
+  try {
+    return await fn(conexion);
+  } finally {
+    // close() devuelve la conexión al pool y deshace lo que no tenga commit.
+    await conexion.close();
+  }
+}
+EOF
+cat &gt; lib/clientes.ts &lt;&lt;&#x27;EOF&#x27;
+import &quot;server-only&quot;;
+import oracledb from &quot;oracledb&quot;;
+import { conConexion } from &quot;./db&quot;;
+
+export type DatosCliente = {
+  nombre: string;
+  apellidos: string;
+  email: string;
+  telefono: string;
+  ciudad: string;
+};
+
+export type Cliente = DatosCliente &amp; { id: number };
+
+type Fila = {
+  ID: number;
+  NOMBRE: string;
+  APELLIDOS: string;
+  EMAIL: string;
+  TELEFONO: string | null;
+  CIUDAD: string | null;
+};
+
+const salidaCursor = { dir: oracledb.BIND_OUT, type: oracledb.CURSOR };
+
+async function leer(cursor: oracledb.ResultSet&lt;Fila&gt;): Promise&lt;Cliente[]&gt; {
+  try {
+    const filas = await cursor.getRows();
+    return filas.map((f) =&gt; ({
+      id: f.ID,
+      nombre: f.NOMBRE,
+      apellidos: f.APELLIDOS,
+      email: f.EMAIL,
+      telefono: f.TELEFONO ?? &quot;&quot;,
+      ciudad: f.CIUDAD ?? &quot;&quot;,
+    }));
+  } finally {
+    await cursor.close();
+  }
+}
+
+export function listar(busqueda: string, pagina: number, tamano: number) {
+  return conConexion(async (c) =&gt; {
+    const r = await c.execute&lt;{ cursor: oracledb.ResultSet&lt;Fila&gt;; total: number }&gt;(
+      &quot;BEGIN pkg_clientes.listar(:busqueda, :pagina, :tamano, :cursor, :total); END;&quot;,
+      {
+        busqueda,
+        pagina,
+        tamano,
+        cursor: salidaCursor,
+        total: { dir: oracledb.BIND_OUT, type: oracledb.NUMBER },
+      },
+      { outFormat: oracledb.OUT_FORMAT_OBJECT },
+    );
+    return { clientes: await leer(r.outBinds!.cursor), total: r.outBinds!.total };
+  });
+}
+
+export function obtener(id: number) {
+  return conConexion(async (c) =&gt; {
+    const r = await c.execute&lt;{ cursor: oracledb.ResultSet&lt;Fila&gt; }&gt;(
+      &quot;BEGIN pkg_clientes.obtener(:id, :cursor); END;&quot;,
+      { id, cursor: salidaCursor },
+      { outFormat: oracledb.OUT_FORMAT_OBJECT },
+    );
+    return (await leer(r.outBinds!.cursor))[0];
+  });
+}
+
+export function crear(datos: DatosCliente) {
+  return conConexion(async (c) =&gt; {
+    await c.execute(
+      &quot;BEGIN pkg_clientes.crear(:nombre, :apellidos, :email, :telefono, :ciudad, :id); END;&quot;,
+      { ...datos, id: { dir: oracledb.BIND_OUT, type: oracledb.NUMBER } },
+    );
+    await c.commit();
+  });
+}
+
+export function actualizar(id: number, datos: DatosCliente) {
+  return conConexion(async (c) =&gt; {
+    await c.execute(
+      &quot;BEGIN pkg_clientes.actualizar(:id, :nombre, :apellidos, :email, :telefono, :ciudad); END;&quot;,
+      { id, ...datos },
+    );
+    await c.commit();
+  });
+}
+
+export function borrar(id: number) {
+  return conConexion(async (c) =&gt; {
+    await c.execute(&quot;BEGIN pkg_clientes.borrar(:id); END;&quot;, { id });
+    await c.commit();
+  });
+}
+EOF
+cat &gt; lib/errores.ts &lt;&lt;&#x27;EOF&#x27;
+// Los errores -2000x de PKG_CLIENTES traen un mensaje apto para el usuario.
+export function mensajeDeError(error: unknown): string {
+  const texto = error instanceof Error ? error.message : String(error);
+  const negocio = texto.match(/ORA-2000[1-3]: ([^\n]+)/);
+  if (negocio) return negocio[1];
+  console.error(error);
+  return &quot;No se pudo acceder a la base de datos. ¿Están la VM arrancada y el túnel SSH abierto?&quot;;
+}
+EOF
+cat &gt; app/layout.tsx &lt;&lt;&#x27;EOF&#x27;
+import type { Metadata } from &quot;next&quot;;
+import &quot;./globals.css&quot;;
+
+export const metadata: Metadata = { title: &quot;Clientes · PoC Oracle&quot; };
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    &lt;html lang=&quot;es&quot;&gt;
+      &lt;body&gt;
+        &lt;main&gt;{children}&lt;/main&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}
+EOF
+cat &gt; app/globals.css &lt;&lt;&#x27;EOF&#x27;
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+main { max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid #8884; }
+.barra { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: 1rem 0; }
+.formulario { display: grid; gap: .75rem; max-width: 28rem; }
+.formulario label { display: grid; gap: .25rem; }
+input, button { font: inherit; padding: .4rem .6rem; }
+.error { color: #d33; }
+td form { display: inline; margin-left: .75rem; }
+EOF
+cat &gt; app/actions.ts &lt;&lt;&#x27;EOF&#x27;
+&quot;use server&quot;;
+
+import { revalidatePath } from &quot;next/cache&quot;;
+import { redirect } from &quot;next/navigation&quot;;
+import * as clientes from &quot;@/lib/clientes&quot;;
+import { mensajeDeError } from &quot;@/lib/errores&quot;;
+
+export type Estado = { error?: string; valores?: clientes.DatosCliente };
+
+function leerFormulario(form: FormData): clientes.DatosCliente {
+  const campo = (nombre: string) =&gt; String(form.get(nombre) ?? &quot;&quot;).slice(0, 500);
+  return {
+    nombre: campo(&quot;nombre&quot;),
+    apellidos: campo(&quot;apellidos&quot;),
+    email: campo(&quot;email&quot;),
+    telefono: campo(&quot;telefono&quot;),
+    ciudad: campo(&quot;ciudad&quot;),
+  };
+}
+
+export async function guardar(id: number | null, _previo: Estado, form: FormData): Promise&lt;Estado&gt; {
+  const datos = leerFormulario(form);
+  try {
+    if (id === null) await clientes.crear(datos);
+    else await clientes.actualizar(id, datos);
+  } catch (error) {
+    return { error: mensajeDeError(error), valores: datos };
+  }
+  revalidatePath(&quot;/&quot;);
+  redirect(&quot;/&quot;);
+}
+
+export async function eliminar(id: number, _previo: Estado): Promise&lt;Estado&gt; {
+  try {
+    await clientes.borrar(id);
+  } catch (error) {
+    return { error: mensajeDeError(error) };
+  }
+  revalidatePath(&quot;/&quot;);
+  return {};
+}
+EOF
+cat &gt; app/ClienteForm.tsx &lt;&lt;&#x27;EOF&#x27;
+&quot;use client&quot;;
+
+import Link from &quot;next/link&quot;;
+import { useActionState } from &quot;react&quot;;
+import type { Cliente } from &quot;@/lib/clientes&quot;;
+import { guardar, type Estado } from &quot;./actions&quot;;
+
+const campos = [
+  { nombre: &quot;nombre&quot;, etiqueta: &quot;Nombre&quot;, tipo: &quot;text&quot;, max: 100, obligatorio: true },
+  { nombre: &quot;apellidos&quot;, etiqueta: &quot;Apellidos&quot;, tipo: &quot;text&quot;, max: 150, obligatorio: true },
+  { nombre: &quot;email&quot;, etiqueta: &quot;Email&quot;, tipo: &quot;email&quot;, max: 200, obligatorio: true },
+  { nombre: &quot;telefono&quot;, etiqueta: &quot;Teléfono&quot;, tipo: &quot;tel&quot;, max: 20, obligatorio: false },
+  { nombre: &quot;ciudad&quot;, etiqueta: &quot;Ciudad&quot;, tipo: &quot;text&quot;, max: 100, obligatorio: false },
+] as const;
+
+export default function ClienteForm({ cliente }: { cliente?: Cliente }) {
+  const [estado, accion, pendiente] = useActionState&lt;Estado, FormData&gt;(
+    guardar.bind(null, cliente?.id ?? null),
+    {},
+  );
+
+  return (
+    &lt;form action={accion} className=&quot;formulario&quot;&gt;
+      {estado.error &amp;&amp; &lt;p className=&quot;error&quot; role=&quot;alert&quot;&gt;{estado.error}&lt;/p&gt;}
+      {campos.map((c) =&gt; (
+        &lt;label key={c.nombre}&gt;
+          {c.etiqueta}
+          &lt;input
+            name={c.nombre}
+            type={c.tipo}
+            maxLength={c.max}
+            required={c.obligatorio}
+            defaultValue={estado.valores?.[c.nombre] ?? cliente?.[c.nombre] ?? &quot;&quot;}
+          /&gt;
+        &lt;/label&gt;
+      ))}
+      &lt;div className=&quot;barra&quot;&gt;
+        &lt;button disabled={pendiente}&gt;{pendiente ? &quot;Guardando…&quot; : &quot;Guardar&quot;}&lt;/button&gt;
+        &lt;Link href=&quot;/&quot;&gt;Cancelar&lt;/Link&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  );
+}
+EOF
+cat &gt; app/BorrarBoton.tsx &lt;&lt;&#x27;EOF&#x27;
+&quot;use client&quot;;
+
+import { useActionState } from &quot;react&quot;;
+import { eliminar, type Estado } from &quot;./actions&quot;;
+
+export default function BorrarBoton({ id, nombre }: { id: number; nombre: string }) {
+  const [estado, accion, pendiente] = useActionState&lt;Estado&gt;(eliminar.bind(null, id), {});
+
+  return (
+    &lt;form
+      action={accion}
+      onSubmit={(e) =&gt; {
+        if (!confirm(`¿Borrar a ${nombre}?`)) e.preventDefault();
+      }}
+    &gt;
+      &lt;button disabled={pendiente}&gt;Borrar&lt;/button&gt;
+      {estado.error &amp;&amp; &lt;span className=&quot;error&quot; role=&quot;alert&quot;&gt; {estado.error}&lt;/span&gt;}
+    &lt;/form&gt;
+  );
+}
+EOF
+cat &gt; app/page.tsx &lt;&lt;&#x27;EOF&#x27;
+import Link from &quot;next/link&quot;;
+import { listar } from &quot;@/lib/clientes&quot;;
+import { mensajeDeError } from &quot;@/lib/errores&quot;;
+import BorrarBoton from &quot;./BorrarBoton&quot;;
+
+export const dynamic = &quot;force-dynamic&quot;;
+
+const TAMANO = 10;
+
+export default async function Pagina({
+  searchParams,
+}: {
+  searchParams: Promise&lt;{ q?: string; p?: string }&gt;;
+}) {
+  const { q = &quot;&quot;, p = &quot;1&quot; } = await searchParams;
+  const pagina = Math.max(1, Math.trunc(Number(p)) || 1);
+
+  let datos: Awaited&lt;ReturnType&lt;typeof listar&gt;&gt;;
+  try {
+    datos = await listar(String(q), pagina, TAMANO);
+  } catch (error) {
+    return &lt;p className=&quot;error&quot; role=&quot;alert&quot;&gt;{mensajeDeError(error)}&lt;/p&gt;;
+  }
+
+  const paginas = Math.max(1, Math.ceil(datos.total / TAMANO));
+  const enlace = (n: number) =&gt; `/?${new URLSearchParams({ q: String(q), p: String(n) })}`;
+
+  return (
+    &lt;&gt;
+      &lt;h1&gt;Clientes&lt;/h1&gt;
+      &lt;div className=&quot;barra&quot;&gt;
+        &lt;form action=&quot;/&quot;&gt;
+          &lt;input name=&quot;q&quot; defaultValue={q} placeholder=&quot;Buscar&quot; aria-label=&quot;Buscar&quot; /&gt;{&quot; &quot;}
+          &lt;button&gt;Buscar&lt;/button&gt;
+        &lt;/form&gt;
+        &lt;Link href=&quot;/clientes/nuevo&quot;&gt;Nuevo cliente&lt;/Link&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;tabla&quot;&gt;
+        &lt;table&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Nombre&lt;/th&gt;&lt;th&gt;Email&lt;/th&gt;&lt;th&gt;Teléfono&lt;/th&gt;&lt;th&gt;Ciudad&lt;/th&gt;&lt;th&gt;Acciones&lt;/th&gt;&lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            {datos.clientes.map((c) =&gt; (
+              &lt;tr key={c.id}&gt;
+                &lt;td&gt;{c.id}&lt;/td&gt;
+                &lt;td&gt;{c.nombre} {c.apellidos}&lt;/td&gt;
+                &lt;td&gt;{c.email}&lt;/td&gt;
+                &lt;td&gt;{c.telefono}&lt;/td&gt;
+                &lt;td&gt;{c.ciudad}&lt;/td&gt;
+                &lt;td&gt;
+                  &lt;Link href={`/clientes/${c.id}`}&gt;Editar&lt;/Link&gt;
+                  &lt;BorrarBoton id={c.id} nombre={`${c.nombre} ${c.apellidos}`} /&gt;
+                &lt;/td&gt;
+              &lt;/tr&gt;
+            ))}
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+      &lt;div className=&quot;barra&quot;&gt;
+        &lt;span&gt;{datos.total} clientes · página {pagina} de {paginas}&lt;/span&gt;
+        &lt;span&gt;
+          {pagina &gt; 1 &amp;&amp; &lt;Link href={enlace(pagina - 1)}&gt;Anterior&lt;/Link&gt;}{&quot; &quot;}
+          {pagina &lt; paginas &amp;&amp; &lt;Link href={enlace(pagina + 1)}&gt;Siguiente&lt;/Link&gt;}
+        &lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
+}
+EOF
+cat &gt; app/clientes/nuevo/page.tsx &lt;&lt;&#x27;EOF&#x27;
+import ClienteForm from &quot;../../ClienteForm&quot;;
+
+export default function Nuevo() {
+  return (
+    &lt;&gt;
+      &lt;h1&gt;Nuevo cliente&lt;/h1&gt;
+      &lt;ClienteForm /&gt;
+    &lt;/&gt;
+  );
+}
+EOF
+cat &gt; &#x27;app/clientes/[id]/page.tsx&#x27; &lt;&lt;&#x27;EOF&#x27;
+import Link from &quot;next/link&quot;;
+import { notFound } from &quot;next/navigation&quot;;
+import { obtener } from &quot;@/lib/clientes&quot;;
+import { mensajeDeError } from &quot;@/lib/errores&quot;;
+import ClienteForm from &quot;../../ClienteForm&quot;;
+
+export default async function Editar({ params }: { params: Promise&lt;{ id: string }&gt; }) {
+  const id = Number((await params).id);
+  if (!Number.isSafeInteger(id) || id &lt; 1) notFound();
+
+  let cliente: Awaited&lt;ReturnType&lt;typeof obtener&gt;&gt;;
+  try {
+    cliente = await obtener(id);
+  } catch (error) {
+    return (
+      &lt;&gt;
+        &lt;p className=&quot;error&quot; role=&quot;alert&quot;&gt;{mensajeDeError(error)}&lt;/p&gt;
+        &lt;Link href=&quot;/&quot;&gt;Volver&lt;/Link&gt;
+      &lt;/&gt;
+    );
+  }
+
+  return (
+    &lt;&gt;
+      &lt;h1&gt;Editar cliente {id}&lt;/h1&gt;
+      &lt;ClienteForm cliente={cliente} /&gt;
+    &lt;/&gt;
+  );
+}
+EOF
+npm install --no-audit --no-fund 2&gt;&amp;1 | tail -5 &amp;&amp; npm run typecheck 2&gt;&amp;1 | tail -15 &amp;&amp; npm run build 2&gt;&amp;1 | tail -20
+cd ../terraform &amp;&amp; terraform fmt -check -diff; terraform init -backend=false -input=false 2&gt;&amp;1 | tail -5 &amp;&amp; terraform validate
+cd ../ansible &amp;&amp; printf &#x27;[oracle]\nexample.invalid ansible_user=poc\n&#x27; &gt; &lt;temporal&gt;tchpad/inv.ini &amp;&amp; ansible-playbook -i &lt;temporal&gt;tchpad/inv.ini --syntax-check playbook.yml</pre></details><details><summary>9. 20:35:06 · Start throwaway Oracle container and apply SQL twice <small>(36 s)</small></summary><pre>cd ~/2026/3-dic
+S=&lt;temporal&gt;tchpad
+docker image inspect container-registry.oracle.com/database/free:&lt;ip&gt; --format &#x27;{{.Architecture}} health={{if .Config.Healthcheck}}yes{{else}}no{{end}}&#x27;
+printf &#x27;ORACLE_PWD=Ora_%s\nAPP_PASSWORD=App_%s\n&#x27; &quot;$(openssl rand -hex 12)&quot; &quot;$(openssl rand -hex 12)&quot; &gt; $S/test.env
+set -a; . $S/test.env; set +a
+docker run -d --name oracle-poc-test -p 127.0.0.1:15215:1521 -e ORACLE_PWD container-registry.oracle.com/database/free:&lt;ip&gt; &gt;/dev/null
+for i in $(seq 1 110); do h=$(docker inspect -f &#x27;{{.State.Health.Status}}&#x27; oracle-poc-test); [ &quot;$h&quot; = healthy ] &amp;&amp; break; perl -e &#x27;sleep 5&#x27;; done; echo &quot;health=$h&quot;
+bash sql/aplicar.sh oracle-poc-test &amp;&amp; echo --- SEGUNDA &amp;&amp; bash sql/aplicar.sh oracle-poc-test</pre></details><details><summary>10. 20:35:50 · Test PL/SQL package and start the app against test DB <small>(5 s)</small></summary><pre>cd ~/2026/3-dic/app
+S=&lt;temporal&gt;tchpad
+set -a; . $S/test.env; set +a
+cat &gt; $S/t.js &lt;&lt;&#x27;EOF&#x27;
+const oracledb = require(process.cwd() + &quot;/node_modules/oracledb&quot;);
+(async () =&gt; {
+  const c = await oracledb.getConnection({ user: &quot;app_clientes&quot;, password: process.env.APP_PASSWORD, connectString: &quot;localhost:15215/FREEPDB1&quot; });
+  const n = async () =&gt; (await c.execute(&quot;SELECT COUNT(*) FROM clientes&quot;)).rows[0][0];
+  console.log(&quot;filas tras 2 cargas:&quot;, await n());
+  const out = { dir: oracledb.BIND_OUT, type: oracledb.NUMBER };
+  const cur = { dir: oracledb.BIND_OUT, type: oracledb.CURSOR };
+  const run = async (nombre, sql, b) =&gt; {
+    try { const r = await c.execute(sql, b); console.log(&quot;OK &quot;, nombre); return r.outBinds; }
+    catch (e) { console.log(&quot;ERR&quot;, nombre, &quot;-&gt;&quot;, e.message.split(&quot;\n&quot;)[0]); }
+  };
+  const crear = &quot;BEGIN pkg_clientes.crear(:n,:a,:e,:t,:c,:id); END;&quot;;
+  const d = { n: &quot;Test&quot;, a: &quot;Uno&quot;, e: &quot;&lt;email&gt;&quot;, t: &quot;&quot;, c: &quot;&quot;, id: out };
+  const nuevo = await run(&quot;crear&quot;, crear, d);
+  await run(&quot;duplicado&quot;, crear, { ...d, e: &quot;&lt;email&gt;&quot; });
+  await run(&quot;email malo&quot;, crear, { ...d, e: &quot;x&quot; });
+  await run(&quot;largo&quot;, crear, { ...d, e: &quot;&lt;email&gt;&quot;, n: &quot;x&quot;.repeat(101) });
+  await run(&quot;actualizar&quot;, &quot;BEGIN pkg_clientes.actualizar(:i,&#x27;B&#x27;,&#x27;C&#x27;,&#x27;&lt;email&gt;&#x27;,&#x27;1&#x27;,&#x27;Y&#x27;); END;&quot;, { i: nuevo.id });
+  await run(&quot;actualizar inexistente&quot;, &quot;BEGIN pkg_clientes.actualizar(-1,&#x27;B&#x27;,&#x27;C&#x27;,&#x27;&lt;email&gt;&#x27;,&#x27;&#x27;,&#x27;&#x27;); END;&quot;, {});
+  await run(&quot;obtener inexistente&quot;, &quot;BEGIN pkg_clientes.obtener(-1,:c); END;&quot;, { c: cur });
+  for (const q of [&quot;&quot;, &quot;%&quot;, &quot;garcía&quot;]) {
+    const o = await run(`listar &quot;${q}&quot;`, &quot;BEGIN pkg_clientes.listar(:q,1,5,:c,:t); END;&quot;, { q, c: cur, t: out });
+    console.log(&quot;    total&quot;, o.t, &quot;pagina&quot;, (await o.c.getRows()).length); await o.c.close();
+  }
+  await run(&quot;borrar&quot;, &quot;BEGIN pkg_clientes.borrar(:i); END;&quot;, { i: nuevo.id });
+  await run(&quot;borrar inexistente&quot;, &quot;BEGIN pkg_clientes.borrar(:i); END;&quot;, { i: nuevo.id });
+  await c.rollback(); console.log(&quot;tras rollback:&quot;, await n()); await c.close();
+})();
+EOF
+node $S/t.js
+ORACLE_USER=app_clientes ORACLE_PASSWORD=&quot;$APP_PASSWORD&quot; ORACLE_CONNECT_STRING=localhost:15215/FREEPDB1 nohup npx next start -H 127.0.0.1 -p 3457 &gt; $S/next.log 2&gt;&amp;1 &amp;
+perl -e &#x27;sleep 4&#x27;; curl -s http://127.0.0.1:3457/ | grep -oE &#x27;[0-9]+&lt;!-- --&gt; clientes|[0-9]+ clientes|No se pudo[^&lt;]*&#x27; | head -3
+which agent-browser; agent-browser --version</pre></details><details><summary>11. 20:36:04 · Reload schema with UTF-8 and test CRUD in browser <small>(12 s) ⚠ error</small></summary><pre>cd ~/2026/3-dic
+S=&lt;temporal&gt;tchpad
+set -a; . $S/test.env; set +a
+python3 -I - &lt;&lt;&#x27;EOF&#x27;
+p=&#x27;sql/aplicar.sh&#x27;; s=open(p).read()
+old=&#x27;sql() { docker exec -i &quot;$CONTENEDOR&quot; sqlplus -S -L /nolog; }&#x27;
+assert old in s
+s=s.replace(old,&#x27;&#x27;&#x27;# NLS_LANG es necesario para que sqlplus lea los scripts como UTF-8 (tildes).
+sql() { docker exec -i -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 &quot;$CONTENEDOR&quot; sqlplus -S -L /nolog; }&#x27;&#x27;&#x27;)
+open(p,&#x27;w&#x27;).write(s)
+EOF
+printf &quot;connect / as sysdba\nalter session set container=FREEPDB1;\ndrop user app_clientes cascade;\nexit\n&quot; | docker exec -i oracle-poc-test sqlplus -S /nolog
+pkill -f &quot;next start -H 127.0.0.1 -p 3457&quot;; 
+# la app tiene sesiones abiertas: repetir el borrado una vez parada
+perl -e &#x27;sleep 3&#x27;
+printf &quot;connect / as sysdba\nalter session set container=FREEPDB1;\ndrop user app_clientes cascade;\nexit\n&quot; | docker exec -i oracle-poc-test sqlplus -S /nolog
+bash sql/aplicar.sh oracle-poc-test &gt;/dev/null &amp;&amp; bash sql/aplicar.sh oracle-poc-test &gt;/dev/null &amp;&amp; echo cargado
+cd app &amp;&amp; node $S/t.js
+ORACLE_USER=app_clientes ORACLE_PASSWORD=&quot;$APP_PASSWORD&quot; ORACLE_CONNECT_STRING=localhost:15215/FREEPDB1 nohup npx next start -H 127.0.0.1 -p 3457 &gt; $S/next.log 2&gt;&amp;1 &amp;
+perl -e &#x27;sleep 4&#x27;
+B=&quot;agent-browser --session poc&quot;
+U=http://127.0.0.1:3457
+$B open $U/clientes/nuevo &gt;/dev/null
+fill(){ $B fill &quot;input[name=$1]&quot; &quot;$2&quot; &gt;/dev/null; }
+fill nombre Íñigo; fill apellidos Prueba; fill email &lt;email&gt;
+$B click &quot;button:has-text(&#x27;Guardar&#x27;)&quot; &gt;/dev/null; $B wait 1500 &gt;/dev/null; echo &quot;duplicado:&quot;; $B get text &quot;p.error&quot;
+fill email &lt;email&gt;; $B click &quot;button:has-text(&#x27;Guardar&#x27;)&quot; &gt;/dev/null; $B wait 1500 &gt;/dev/null; echo &quot;alta:&quot;; $B get text &quot;tbody tr:first-child&quot;
+$B click &quot;tbody tr:first-child a&quot; &gt;/dev/null; $B wait 1500 &gt;/dev/null; fill ciudad Cádiz; $B click &quot;button:has-text(&#x27;Guardar&#x27;)&quot; &gt;/dev/null; $B wait 1500 &gt;/dev/null; echo &quot;edicion:&quot;; $B get text &quot;tbody tr:first-child&quot;
+$B eval &quot;window.confirm=()=&gt;true&quot; &gt;/dev/null; $B click &quot;tbody tr:first-child button&quot; &gt;/dev/null; $B wait 1500 &gt;/dev/null; echo &quot;tras borrar:&quot;; $B get text &quot;main &gt; div:last-child&quot;
+$B screenshot $S/app.png &gt;/dev/null
+docker stop oracle-poc-test &gt;/dev/null; $B open $U/ &gt;/dev/null; $B wait 14000 &gt;/dev/null; echo &quot;bd parada:&quot;; $B get text main; $B close &gt;/dev/null</pre></details><details><summary>12. 20:36:21 · Test CRUD in the browser against test database <small>(40 s)</small></summary><pre>S=&lt;temporal&gt;tchpad
+docker start oracle-poc-test &gt;/dev/null
+for i in $(seq 1 60); do [ &quot;$(docker inspect -f &#x27;{{.State.Health.Status}}&#x27; oracle-poc-test)&quot; = healthy ] &amp;&amp; break; perl -e &#x27;sleep 5&#x27;; done
+B(){ agent-browser --session poc &quot;$@&quot;; }
+U=http://127.0.0.1:3457
+fill(){ B fill &quot;input[name=$1]&quot; &quot;$2&quot; &gt;/dev/null; }
+save(){ B find role button click --name Guardar &gt;/dev/null; B wait 2000 &gt;/dev/null; }
+B open $U/clientes/nuevo &gt;/dev/null
+fill nombre Íñigo; fill apellidos Prueba; fill email &lt;email&gt;; save; echo &quot;duplicado:&quot;; B get text &quot;p.error&quot;
+fill email &lt;email&gt;; save; echo &quot;alta:&quot;; B get text &quot;tbody tr:first-child&quot;
+B click &quot;tbody tr:first-child a&quot; &gt;/dev/null; B wait 2000 &gt;/dev/null; fill ciudad Cádiz; save; echo &quot;edicion:&quot;; B get text &quot;tbody tr:first-child&quot;
+B eval &quot;window.confirm=()=&gt;true&quot; &gt;/dev/null; B click &quot;tbody tr:first-child button&quot; &gt;/dev/null; B wait 2000 &gt;/dev/null; echo &quot;tras borrar:&quot;; B get text &quot;main &gt; div:last-child&quot;
+B screenshot $S/app.png &gt;/dev/null
+docker stop oracle-poc-test &gt;/dev/null; B open $U/ &gt;/dev/null; B wait 14000 &gt;/dev/null; echo &quot;bd parada:&quot;; B get text main; B close &gt;/dev/null</pre></details><details><summary>13. 20:37:12 · Clean up test resources, validate compose, write README <small>(25 s)</small></summary><pre>cd ~/2026/3-dic
+S=&lt;temporal&gt;tchpad
+pkill -f &quot;next start -H 127.0.0.1 -p 3457&quot;; docker rm -f -v oracle-poc-test &gt;/dev/null; rm -f $S/test.env
+ansible localhost -i localhost, -c local -m template -a &quot;src=$PWD/ansible/templates/docker-compose.yml.j2 dest=$S/compose.yml&quot; -e acme_email=&lt;email&gt; -e acme_staging=true &gt;/dev/null &amp;&amp; ORACLE_PWD=x docker compose -f $S/compose.yml config -q &amp;&amp; echo compose-ok
+for i in traefik:v3.8.0 traefik/whoami:v1.12.0; do docker manifest inspect $i &gt;/dev/null &amp;&amp; echo &quot;existe $i&quot;; done
+cat &gt; README.md &lt;&lt;&#x27;EOF&#x27;
+# PoC: Oracle AI Database Free en una VM Spot de GCP
+
+Ver [intent.md](intent.md) y [specs.md](specs.md). Todos los comandos parten de la raíz del repositorio.
+
+## 1. Preparación
+
+```sh
+gcloud auth login
+gcloud auth application-default login
+ssh-keygen -t ed25519 -f ~/.ssh/oracle_poc_ed25519 -C oracle-poc
+cp terraform/terraform.tfvars.example terraform/terraform.tfvars
+curl -4 https://ifconfig.me   # poner esta IP/32 en terraform.tfvars
+```
+
+## 2. Infraestructura
+
+```sh
+terraform -chdir=terraform init
+terraform -chdir=terraform apply
+```
+
+Genera `ansible/inventory.ini`.
+
+## 3. Configuración
+
+```sh
+cd ansible
+ACME_EMAIL=tu@email ansible-playbook playbook.yml
+```
+
+La primera ejecución tarda: descarga la imagen de Oracle y crea la base de datos.
+
+Por defecto el certificado es de **staging** (el navegador avisa). Cuando funcione:
+
+```sh
+ACME_EMAIL=tu@email ansible-playbook playbook.yml -e acme_staging=false
+```
+
+## 4. Túnel y aplicación
+
+```sh
+# contraseña del usuario de la aplicación
+ssh -i ~/.ssh/oracle_poc_ed25519 poc@&lt;ip&gt; &#x27;sudo grep APP_PASSWORD docker-stack/.env&#x27;
+
+cp app/.env.example app/.env.local     # pegarla en ORACLE_PASSWORD
+
+# en otra terminal, dejar abierto
+ssh -i ~/.ssh/oracle_poc_ed25519 -N -L 1521:127.0.0.1:1521 poc@&lt;ip&gt;
+
+cd app &amp;&amp; npm install &amp;&amp; npm run dev   # http://127.0.0.1:3000
+```
+
+`terraform -chdir=terraform output` muestra la IP, el comando del túnel y la URL de `whoami`.
+
+## Operación
+
+- **Interrupción Spot:** la VM queda detenida. Arrancarla con el comando de
+  `terraform output arrancar_vm` y reabrir el túnel.
+- **Cambia tu IP:** actualizar `terraform.tfvars` y repetir `apply`.
+- **Terminar:** `terraform -chdir=terraform destroy` (borra también los datos).
+EOF
+python3 -I - &lt;&lt;&#x27;EOF&#x27;
+p=&#x27;specs.md&#x27;; s=open(p).read()
+a=s.index(&quot;- Imagen: `container-registry&quot;); b=s.index(&quot;- Servicio: `FREEPDB1`.&quot;)
+s=s[:a]+&quot;- Imagen: `container-registry.oracle.com/database/free:&lt;ip&gt;`.\n&quot;+s[b:]
+s=s.replace(&quot;`CREATE PROCEDURE`, `CREATE SEQUENCE` y cuota limitada en `USERS`. Sin rol DBA.&quot;,&quot;`CREATE PROCEDURE`, `CREATE SEQUENCE` y cuota limitada en `USERS`. Sin rol DBA.\n\nUna tabla auxiliar, `CARGA_INICIAL`, evita repetir la carga de datos.&quot;)
+s=s.replace(&quot;terraform/  ansible/  sql/  app/  README.md&quot;,&quot;terraform/  ansible/  sql/  app/  README.md&quot;)
+open(p,&#x27;w&#x27;).write(s)
+EOF
+find . -type f -not -path &#x27;*/node_modules/*&#x27; -not -path &#x27;*/.next/*&#x27; -not -path &#x27;*/.terraform/*&#x27; | sort</pre></details><details><summary>14. 20:48:07 · Create SSH key and tfvars, run Terraform plan <small>(7 s)</small></summary><pre>cd ~/2026/3-dic
+K=~/.ssh/oracle_poc_ed25519
+[ -f $K ] &amp;&amp; echo &quot;clave ya existe&quot; || ssh-keygen -q -t ed25519 -N &#x27;&#x27; -f $K -C oracle-poc
+ls -l $K $K.pub
+IP=$(curl -4 -s --max-time 10 https://ifconfig.me); IP2=$(curl -4 -s --max-time 10 https://api.ipify.org); echo &quot;ip=$IP / $IP2&quot;
+[ -n &quot;$IP&quot; ] &amp;&amp; [ &quot;$IP&quot; = &quot;$IP2&quot; ] || { echo &quot;IP no coincide&quot;; exit 1; }
+[ -f terraform/terraform.tfvars ] || printf &#x27;ssh_allowed_cidr = &quot;%s/32&quot;\n&#x27; &quot;$IP&quot; &gt; terraform/terraform.tfvars
+gcloud projects describe codecrypto-ai --format=&#x27;value(projectId,lifecycleState)&#x27;
+gcloud billing projects describe codecrypto-ai --format=&#x27;value(billingEnabled)&#x27; 2&gt;&amp;1 | tail -2
+gcloud compute instances list --project codecrypto-ai 2&gt;&amp;1 | head
+terraform -chdir=terraform init -input=false &gt;/dev/null &amp;&amp; terraform -chdir=terraform plan -input=false -no-color -out=poc.tfplan</pre></details><details><summary>15. 20:48:17 · Ignore Terraform plan files <small>(0 s)</small></summary><pre>echo &#x27;*.tfplan&#x27; &gt;&gt; .gitignore &amp;&amp; grep -c . .gitignore</pre></details><details><summary>16. 20:49:31 · Apply the saved Terraform plan <small>(4 s)</small></summary><pre>terraform -chdir=terraform apply -input=false -no-color poc.tfplan 2&gt;&amp;1 | tail -25</pre></details><details><summary>17. 20:50:40 · Re-plan and apply Terraform <small>(1 min 3 s)</small></summary><pre>terraform -chdir=terraform plan -input=false -no-color -out=poc.tfplan | grep -E &#x27;^  # |^Plan:|Error|source_ranges|\.[0-9]+/32&#x27; &amp;&amp; terraform -chdir=terraform apply -input=false -no-color poc.tfplan 2&gt;&amp;1 | grep -vE &#x27;Still creating&#x27; | tail -25; curl -4 -s --max-time 10 https://ifconfig.me</pre></details><details><summary>18. 20:51:46 · Run Ansible playbook on the new VM <small>(0 s)</small></summary><pre>cd ~/2026/3-dic/ansible
+for i in $(seq 1 40); do ssh -i ~/.ssh/oracle_poc_ed25519 -o StrictHostKeyChecking=accept-new -o ConnectTimeout=5 -o BatchMode=yes poc@&lt;ip&gt; true 2&gt;/dev/null &amp;&amp; break; perl -e &#x27;sleep 5&#x27;; done
+ACME_EMAIL=&lt;email&gt; ansible-playbook playbook.yml 2&gt;&amp;1 | tee &lt;temporal&gt;tchpad/play1.log | tail -60</pre></details><details><summary>19. 21:02:47 · Show playbook result <small>(0 s)</small></summary><pre>cat &lt;temporal&gt;tchpad/play1.log | grep -vE &#x27;^$&#x27; | tail -30</pre></details><details><summary>20. 21:02:51 · Check redirect, staging certificate and open ports <small>(13 s)</small></summary><pre>H=whoami.&lt;ip&gt;.sslip.io
+curl -s -o /dev/null -w &#x27;http -&gt; %{http_code} %{redirect_url}\n&#x27; --max-time 15 http://$H/
+echo | openssl s_client -connect $H:443 -servername $H 2&gt;/dev/null | openssl x509 -noout -issuer -subject -dates
+curl -sk --max-time 15 https://$H/ | head -3
+for p in 1521 8080 80 443 22; do nc -z -G 5 &lt;ip&gt; $p &gt;/dev/null 2&gt;&amp;1 &amp;&amp; echo &quot;$p abierto&quot; || echo &quot;$p cerrado&quot;; done</pre></details><details><summary>21. 21:03:08 · Rerun playbook with real certificate, verify idempotency <small>(7 min 27 s) ⚠ error</small></summary><pre>cd ~/2026/3-dic
+K=&quot;-i $HOME/.ssh/oracle_poc_ed25519 -o BatchMode=yes&quot;; S=&lt;temporal&gt;tchpad
+estado(){ ssh $=K poc@&lt;ip&gt; &#x27;sudo sha256sum docker-stack/.env | cut -c1-16; echo &quot;SELECT COUNT(*), TO_CHAR(MAX(creado_en),&#x27;&quot;&#x27;&quot;&#x27;HH24:MI:SS&#x27;&quot;&#x27;&quot;&#x27;) FROM app_clientes.clientes;&quot; | (printf &quot;connect / as sysdba\nalter session set container=FREEPDB1;\nset heading off feedback off\n&quot;; cat) | sudo docker exec -i oracle sqlplus -S /nolog&#x27;; }
+echo ANTES; estado
+(cd ansible &amp;&amp; ACME_EMAIL=&lt;email&gt; ansible-playbook playbook.yml -e acme_staging=false) &gt; $S/play2.log 2&gt;&amp;1; echo &quot;exit=$?&quot;; grep -E &#x27;^changed|^TASK|^fatal|ok=&#x27; $S/play2.log | grep -B1 -E &#x27;^changed|^fatal|ok=&#x27;
+echo DESPUES; estado
+H=whoami.&lt;ip&gt;.sslip.io; perl -e &#x27;sleep 30&#x27;
+curl -s -o /dev/null -w &#x27;https validado -&gt; %{http_code} verify=%{ssl_verify_result}\n&#x27; --max-time 15 https://$H/ ; echo | openssl s_client -connect $H:443 -servername $H 2&gt;/dev/null | openssl x509 -noout -issuer
+lsof -nP -iTCP:1521 -iTCP:3000 -sTCP:LISTEN</pre></details><details><summary>22. 21:10:46 · Test CRUD through tunnel and persistence after VM stop/start <small>(3 min 2 s)</small></summary><pre>cd ~/2026/3-dic/app
+S=&lt;temporal&gt;tchpad
+K=&quot;-i $HOME/.ssh/oracle_poc_ed25519 -o BatchMode=yes&quot;
+if [ -f .env.local ]; then echo &quot;ya existe .env.local&quot;; else
+  (umask 077; cp .env.example .env.local; P=$(ssh $=K poc@&lt;ip&gt; &#x27;sudo grep ^APP_PASSWORD= docker-stack/.env&#x27; | cut -d= -f2); [ -n &quot;$P&quot; ] &amp;&amp; sed -i &#x27;&#x27; &quot;s/^ORACLE_PASSWORD=.*/ORACLE_PASSWORD=$P/&quot; .env.local); fi
+ssh $=K -f -N -M -S $S/tun -o ExitOnForwardFailure=yes -L 1521:127.0.0.1:1521 poc@&lt;ip&gt; &amp;&amp; echo tunel-ok
+nohup npm run dev &gt; $S/dev.log 2&gt;&amp;1 &amp;
+perl -e &#x27;sleep 8&#x27;
+B(){ agent-browser --session poc &quot;$@&quot;; }
+U=http://127.0.0.1:3000
+fill(){ B fill &quot;input[name=$1]&quot; &quot;$2&quot; &gt;/dev/null; }
+save(){ B find role button click --name Guardar &gt;/dev/null; B wait 5000 &gt;/dev/null; }
+t(){ B get text &quot;$1&quot;; }
+B open $U &gt;/dev/null; B wait 5000 &gt;/dev/null; echo &quot;listado:&quot;; t &quot;main &gt; div:last-child&quot;
+B open &quot;$U/?q=garc%C3%ADa&quot; &gt;/dev/null; B wait 3000 &gt;/dev/null; echo &quot;búsqueda García:&quot;; t &quot;main &gt; div:last-child&quot;
+B open $U/clientes/nuevo &gt;/dev/null; B wait 3000 &gt;/dev/null
+fill nombre Íñigo; fill apellidos &quot;Prueba Spot&quot;; fill email &lt;email&gt;; save; echo &quot;duplicado:&quot;; t &quot;p.error&quot;
+fill email &lt;email&gt;; save; echo &quot;alta:&quot;; t &quot;tbody tr:first-child&quot;
+B click &quot;tbody tr:first-child a&quot; &gt;/dev/null; B wait 5000 &gt;/dev/null; fill ciudad Cádiz; save; echo &quot;edición:&quot;; t &quot;tbody tr:first-child&quot;
+B screenshot $S/cloud.png &gt;/dev/null
+echo &quot;--- parar VM&quot;
+gcloud compute instances stop oracle-poc --zone us-central1-a --project codecrypto-ai 2&gt;&amp;1 | tail -2
+ssh -S $S/tun -O exit poc@&lt;ip&gt; 2&gt;/dev/null
+echo &quot;--- arrancar VM&quot;
+gcloud compute instances start oracle-poc --zone us-central1-a --project codecrypto-ai 2&gt;&amp;1 | tail -3
+for i in $(seq 1 60); do h=$(ssh $=K -o ConnectTimeout=5 poc@&lt;ip&gt; &#x27;sudo docker inspect -f &quot;{{.State.Health.Status}}&quot; oracle&#x27; 2&gt;/dev/null); [ &quot;$h&quot; = healthy ] &amp;&amp; break; perl -e &#x27;sleep 5&#x27;; done; echo &quot;oracle=$h&quot;
+ssh $=K -f -N -M -S $S/tun -o ExitOnForwardFailure=yes -L 1521:127.0.0.1:1521 poc@&lt;ip&gt; &amp;&amp; echo tunel-ok
+B open $U &gt;/dev/null; B wait 8000 &gt;/dev/null; echo &quot;tras reinicio:&quot;; t &quot;tbody tr:first-child&quot;; t &quot;main &gt; div:last-child&quot;
+B eval &quot;window.confirm=()=&gt;true&quot; &gt;/dev/null; B click &quot;tbody tr:first-child button&quot; &gt;/dev/null; B wait 5000 &gt;/dev/null; echo &quot;tras borrar:&quot;; t &quot;main &gt; div:last-child&quot;; B close &gt;/dev/null
+curl -s -o /dev/null -w &#x27;whoami tras reinicio -&gt; %{http_code} verify=%{ssl_verify_result}\n&#x27; --max-time 15 https://whoami.&lt;ip&gt;.sslip.io/</pre></details><details><summary>23. 21:13:53 · Remove plan file and check final state <small>(2 s)</small></summary><pre>cd ~/2026/3-dic &amp;&amp; rm -f terraform/poc.tfplan &amp;&amp; lsof -nP -iTCP:1521 -iTCP:3000 -sTCP:LISTEN | awk &#x27;{print $1,$2,$9}&#x27;; curl -s -o /dev/null -w &#x27;app %{http_code}\n&#x27; --max-time 20 http://127.0.0.1:3000/; gcloud compute instances describe oracle-poc --zone us-central1-a --project codecrypto-ai --format=&#x27;value(status,scheduling.provisioningModel)&#x27;</pre></details><details><summary>24. 21:22:32 · Check VM status and local processes <small>(2 s)</small></summary><pre>gcloud compute instances describe oracle-poc --zone us-central1-a --project codecrypto-ai --format=&#x27;value(status,lastStartTimestamp,lastStopTimestamp)&#x27; 2&gt;&amp;1; lsof -nP -iTCP:1521 -iTCP:3000 -sTCP:LISTEN | awk &#x27;{print $1,$9}&#x27;</pre></details><details><summary>25. 21:22:36 · List VM operations to find who stopped it <small>(2 s)</small></summary><pre>gcloud compute operations list --project codecrypto-ai --filter=&#x27;targetLink~instances/oracle-poc$&#x27; --sort-by=insertTime --format=&#x27;table(insertTime,operationType,user,status)&#x27; 2&gt;&amp;1; date</pre></details><details><summary>26. 21:23:15 · Start VM, reopen tunnel and verify data <small>(1 min 2 s)</small></summary><pre>S=&lt;temporal&gt;tchpad
+K=&quot;-i $HOME/.ssh/oracle_poc_ed25519 -o BatchMode=yes&quot;
+gcloud compute instances start oracle-poc --zone us-central1-a --project codecrypto-ai 2&gt;&amp;1 | tail -4 || exit 1
+for i in $(seq 1 70); do h=$(ssh $=K -o ConnectTimeout=5 poc@&lt;ip&gt; &#x27;sudo docker inspect -f &quot;{{.State.Health.Status}}&quot; oracle&#x27; 2&gt;/dev/null); [ &quot;$h&quot; = healthy ] &amp;&amp; break; perl -e &#x27;sleep 5&#x27;; done; echo &quot;oracle=$h&quot;
+rm -f $S/tun; ssh $=K -f -N -M -S $S/tun -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L 1521:127.0.0.1:1521 poc@&lt;ip&gt; &amp;&amp; echo tunel-ok
+curl -s --max-time 30 http://127.0.0.1:3000/ | sed &#x27;s/&lt;!-- --&gt;//g&#x27; | grep -oE &#x27;[0-9]+ clientes · página [0-9]+ de [0-9]+|No se pudo[^&lt;]*&#x27; | head -2
+curl -s -o /dev/null -w &#x27;whoami %{http_code} verify=%{ssl_verify_result}\n&#x27; --max-time 15 https://whoami.&lt;ip&gt;.sslip.io/
+ssh $=K poc@&lt;ip&gt; &#x27;sudo docker ps --format &quot;{{.Names}} {{.Status}}&quot;&#x27;
+gcloud compute instances describe oracle-poc --zone us-central1-a --project codecrypto-ai --format=&#x27;value(status)&#x27;</pre></details><details><summary>27. 21:27:20 · Add Dockerfile and app service, test image build <small>(42 s)</small></summary><pre>cd ~/2026/3-dic/app
+S=&lt;temporal&gt;tchpad
+cat &gt; next.config.mjs &lt;&lt;&#x27;EOF&#x27;
+/** @type {import(&#x27;next&#x27;).NextConfig} */
+const config = { output: &quot;standalone&quot; };
+
+export default config;
+EOF
+cat &gt; .dockerignore &lt;&lt;&#x27;EOF&#x27;
+node_modules
+.next
+.env*
+next-env.d.ts
+EOF
+cat &gt; Dockerfile &lt;&lt;&#x27;EOF&#x27;
+FROM node:24-slim AS build
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+RUN npm run build
+
+FROM node:24-slim
+WORKDIR /app
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
+COPY --from=build /app/.next/standalone ./
+COPY --from=build /app/.next/static ./.next/static
+USER node
+EXPOSE 3000
+CMD [&quot;node&quot;, &quot;server.js&quot;]
+EOF
+cd .. &amp;&amp; python3 -I - &lt;&lt;&#x27;EOF&#x27;
+def sub(f, old, new):
+    s = open(f).read()
+    assert s.count(old) == 1, (f, old)
+    open(f, &quot;w&quot;).write(s.replace(old, new))
+c = &quot;ansible/templates/docker-compose.yml.j2&quot;
+sub(c, &quot;      - acme:/acme\n    networks: [web]\n&quot;, &quot;      - acme:/acme\n      - ./auth:/auth:ro\n    networks: [web]\n&quot;)
+sub(c, &quot;\nvolumes:\n  oradata:\n  acme:\n&quot;, &quot;&quot;&quot;
+  app:
+    build: ./app
+    image: oracle-poc-app
+    restart: unless-stopped
+    depends_on:
+      oracle:
+        condition: service_healthy
+    environment:
+      ORACLE_USER: app_clientes
+      ORACLE_PASSWORD: ${APP_PASSWORD}
+      ORACLE_CONNECT_STRING: oracle:1521/FREEPDB1
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.clientes.rule=Host(`clientes.{{ inventory_hostname }}.sslip.io`)
+      - traefik.http.routers.clientes.entrypoints=websecure
+      - traefik.http.routers.clientes.tls.certresolver=le
+      - traefik.http.routers.clientes.middlewares=clientes-auth,clientes-limite
+      - traefik.http.middlewares.clientes-auth.basicauth.usersfile=/auth/users
+      - traefik.http.middlewares.clientes-auth.basicauth.removeheader=true
+      - traefik.http.middlewares.clientes-limite.ratelimit.average=20
+      - traefik.http.middlewares.clientes-limite.ratelimit.burst=40
+      - traefik.http.services.clientes.loadbalancer.server.port=3000
+    networks: [web, db]
+
+volumes:
+  oradata:
+  acme:
+&quot;&quot;&quot;)
+p = &quot;ansible/playbook.yml&quot;
+sub(p, &quot;    acme_staging: true\n&quot;, &quot;    acme_staging: false\n&quot;)
+sub(p, &quot;    - name: Docker Compose\n&quot;, &quot;&quot;&quot;    - name: Contraseña de la web (solo la primera vez)
+      ansible.builtin.shell: |
+        set -e
+        grep -q &#x27;^WEB_PASSWORD=&#x27; .env &amp;&amp; exit 0
+        printf &#x27;WEB_PASSWORD=Web_%s\\n&#x27; &quot;$(openssl rand -hex 12)&quot; &gt;&gt; .env
+        echo creada
+      args:
+        chdir: &quot;{{ stack_dir }}&quot;
+      register: web_password
+      changed_when: &quot;&#x27;creada&#x27; in web_password.stdout&quot;
+
+    - name: Directorios de la app y de autenticación
+      ansible.builtin.file:
+        path: &quot;{{ stack_dir }}/{{ item }}&quot;
+        state: directory
+        mode: &quot;0755&quot;
+      loop: [app, auth]
+
+    - name: Fichero de usuarios de basic auth
+      ansible.builtin.shell: |
+        set -e
+        . ./.env
+        hash=$(printf &#x27;%s&#x27; &quot;$WEB_PASSWORD&quot; | openssl passwd -apr1 -stdin)
+        printf &#x27;admin:%s\\n&#x27; &quot;$hash&quot; &gt; auth/users
+        chmod 600 auth/users
+      args:
+        chdir: &quot;{{ stack_dir }}&quot;
+        creates: &quot;{{ stack_dir }}/auth/users&quot;
+
+    # Lista explícita: así nunca se suben .env.local, node_modules ni .next.
+    - name: Copiar el código de la app
+      ansible.builtin.copy:
+        src: &quot;../app/{{ item }}&quot;
+        dest: &quot;{{ stack_dir }}/app/&quot;
+      loop:
+        - app
+        - lib
+        - package.json
+        - package-lock.json
+        - tsconfig.json
+        - next.config.mjs
+        - Dockerfile
+        - .dockerignore
+
+    - name: Construir la imagen de la app
+      ansible.builtin.command: docker compose build app
+      args:
+        chdir: &quot;{{ stack_dir }}&quot;
+      changed_when: false
+
+    - name: Docker Compose
+&quot;&quot;&quot;)
+EOF
+docker build -q -t oracle-poc-app:test app &amp;&amp; docker run -d --rm --name app-test -p 127.0.0.1:3458:3000 oracle-poc-app:test &gt;/dev/null &amp;&amp; perl -e &#x27;sleep 4&#x27; &amp;&amp; curl -s http://127.0.0.1:3458/ | sed &#x27;s/&lt;!-- --&gt;//g&#x27; | grep -oE &#x27;No se pudo[^&lt;]*|Faltan[^&lt;]*&#x27; | head -1; docker logs app-test 2&gt;&amp;1 | head -8; docker rm -f app-test &gt;/dev/null; docker rmi oracle-poc-app:test &gt;/dev/null
+cd ansible &amp;&amp; ansible-playbook playbook.yml --syntax-check</pre></details><details><summary>28. 21:28:11 · Deploy app to VM and test through Traefik <small>(10 min 0 s)</small></summary><pre>cd ~/2026/3-dic/ansible
+S=&lt;temporal&gt;tchpad
+gcloud compute instances describe oracle-poc --zone us-central1-a --project codecrypto-ai --format=&#x27;value(status)&#x27;
+ACME_EMAIL=&lt;email&gt; ansible-playbook playbook.yml &gt; $S/play3.log 2&gt;&amp;1; echo &quot;exit=$?&quot;; grep -E &#x27;^fatal|ok=|FAILED&#x27; $S/play3.log | cut -c1-600
+K=&quot;-i $HOME/.ssh/oracle_poc_ed25519 -o BatchMode=yes&quot;
+ssh $=K poc@&lt;ip&gt; &#x27;sudo docker ps --format &quot;{{.Names}} {{.Status}}&quot;; free -m | head -2; df -h / | tail -1&#x27;
+perl -e &#x27;sleep 20&#x27;
+H=https://clientes.&lt;ip&gt;.sslip.io
+curl -s -o /dev/null -w &#x27;sin credenciales -&gt; %{http_code} verify=%{ssl_verify_result}\n&#x27; --max-time 20 $H/
+curl -s -o /dev/null -w &#x27;clave erronea -&gt; %{http_code}\n&#x27; -u admin:mala --max-time 20 $H/
+P=$(ssh $=K poc@&lt;ip&gt; &#x27;sudo grep ^WEB_PASSWORD= docker-stack/.env&#x27; | cut -d= -f2)
+printf &#x27;user = &quot;admin:%s&quot;\n&#x27; &quot;$P&quot; | curl -s -K - --max-time 30 -w &#x27;\ncon credenciales -&gt; %{http_code}\n&#x27; $H/ | sed &#x27;s/&lt;!-- --&gt;//g&#x27; | grep -oE &#x27;[0-9]+ clientes · página [0-9]+ de [0-9]+|No se pudo[^&lt;]*|con credenciales.*&#x27;
+nc -z -G 5 &lt;ip&gt; 3000 &gt;/dev/null 2&gt;&amp;1 &amp;&amp; echo &quot;3000 abierto&quot; || echo &quot;3000 cerrado&quot;
+B(){ agent-browser --session poc2 &quot;$@&quot;; }
+fill(){ B fill &quot;input[name=$1]&quot; &quot;$2&quot; &gt;/dev/null; }
+B set credentials admin &quot;$P&quot; &gt;/dev/null
+B open $H/clientes/nuevo &gt;/dev/null; B wait 4000 &gt;/dev/null
+fill nombre Íñigo; fill apellidos &quot;Prueba Web&quot;; fill email &lt;email&gt;; B find role button click --name Guardar &gt;/dev/null; B wait 5000 &gt;/dev/null; echo &quot;alta:&quot;; B get text &quot;tbody tr:first-child&quot;
+B click &quot;tbody tr:first-child a&quot; &gt;/dev/null; B wait 5000 &gt;/dev/null; fill ciudad Cádiz; B find role button click --name Guardar &gt;/dev/null; B wait 5000 &gt;/dev/null; echo &quot;edición:&quot;; B get text &quot;tbody tr:first-child&quot;
+B eval &quot;window.confirm=()=&gt;true&quot; &gt;/dev/null; B click &quot;tbody tr:first-child button&quot; &gt;/dev/null; B wait 5000 &gt;/dev/null; echo &quot;tras borrar:&quot;; B get text &quot;main &gt; div:last-child&quot;; B close &gt;/dev/null</pre></details><details><summary>29. 21:38:14 · Check playbook progress and VM status <small>(2 s)</small></summary><pre>grep -E &#x27;^TASK|^fatal|ok=|exit=&#x27; &lt;temporal&gt;tchpad/play3.log | tail -6; gcloud compute instances describe oracle-poc --zone us-central1-a --project codecrypto-ai --format=&#x27;value(status)&#x27;</pre></details><details><summary>30. 21:38:21 · Inspect copied files and running processes <small>(2 s)</small></summary><pre>ssh -i ~/.ssh/oracle_poc_ed25519 -o BatchMode=yes -o ConnectTimeout=10 poc@&lt;ip&gt; &#x27;sudo find docker-stack/app | head -30; sudo find docker-stack/app | wc -l&#x27;; pgrep -fl &#x27;ansible-playbook|AnsiballZ&#x27; | head -3 | cut -c1-200; pgrep -f &#x27;ssh.*&lt;ip&gt;&#x27; | wc -l; ps -o pid,etime,command -ax | grep -E &#x27;ssh .*34\.9|sftp .*34\.9&#x27; | grep -v grep | cut -c1-250</pre></details><details><summary>31. 21:38:29 · Diagnose the slow copy task <small>(0 s)</small></summary><pre>sed -n &#x27;/TASK \[Copiar el código/,$p&#x27; &lt;temporal&gt;tchpad/play3.log | tail -15 | cut -c1-300; ps -o pid,ppid,etime,command -ax | grep -E &#x27;(ssh|sftp|scp) .*34\.9&#x27; | grep -v grep | awk &#x27;{print $1,$2,$3}&#x27;; ps -o command= -ax | grep -E &#x27;^(ssh|sftp|scp) .*34\.9&#x27; | grep -v &#x27;tun &#x27; | awk &#x27;{print substr($0,length($0)-250)}&#x27;; ps -o pid,etime,command -ax | grep ansible-playbook | grep -v grep | cut -c1-120; wc -c ~/2026/3-dic/app/package-lock.json; ls ~/2026/3-dic/ansible</pre></details><details><summary>32. 21:38:35 · Sample current remote operations <small>(7 s)</small></summary><pre>ssh -i ~/.ssh/oracle_poc_ed25519 -o BatchMode=yes -o ConnectTimeout=10 poc@&lt;ip&gt; &#x27;sudo find docker-stack/app -type f -printf &quot;%TT %s %P\n&quot; | sort | tail -5; sudo find docker-stack/app | wc -l; ls .ansible/tmp | wc -l; who | wc -l; uptime; sudo journalctl -u ssh --since &quot;-2 min&quot; --no-pager | tail -5 | cut -c1-200&#x27;; for i in 1 2 3 4 5 6; do ps -o command= -ax | grep -E &#x27;^(ssh|sftp|scp) .*34\.9&#x27; | grep -v &#x27;tun &#x27; | awk &#x27;{print substr($0,length($0)-200)}&#x27;; perl -e &#x27;select(undef,undef,undef,0.7)&#x27;; done</pre></details><details><summary>33. 21:38:50 · Enable SSH reuse and rerun the playbook <small>(0 s)</small></summary><pre>cd ~/2026/3-dic/ansible
+cat &gt; ansible.cfg &lt;&lt;&#x27;EOF&#x27;
+[defaults]
+inventory = inventory.ini
+interpreter_python = auto_silent
+
+[ssh_connection]
+# ControlMaster y pipelining evitan una conexión SSH nueva por operación (la VM está en Iowa).
+ssh_args = -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ControlMaster=auto -o ControlPersist=60s
+pipelining = True
+EOF
+pkill -f &#x27;ansible-tmp|ansible-playbook playbook.yml&#x27;; S=&lt;temporal&gt;tchpad
+SECONDS=0; ACME_EMAIL=&lt;email&gt; ansible-playbook playbook.yml &gt; $S/play3.log 2&gt;&amp;1; echo &quot;exit=$? en ${SECONDS}s&quot;; grep -E &#x27;^fatal|ok=|FAILED&#x27; $S/play3.log | cut -c1-800</pre></details><details><summary>34. 21:40:10 · Verify the deployed web app through Traefik <small>(58 s)</small></summary><pre>S=&lt;temporal&gt;tchpad
+tail -3 &lt;temporal&gt;tasks/baj23pmdh.output | cut -c1-800; grep -A8 &#x27;^fatal&#x27; $S/play3.log | cut -c1-600 | head -20
+K=&quot;-i $HOME/.ssh/oracle_poc_ed25519 -o BatchMode=yes&quot;
+ssh $=K poc@&lt;ip&gt; &#x27;sudo docker ps --format &quot;{{.Names}} {{.Status}}&quot;; free -m | head -2; df -h / | tail -1&#x27;
+H=https://clientes.&lt;ip&gt;.sslip.io
+perl -e &#x27;sleep 15&#x27;
+curl -s -o /dev/null -w &#x27;sin credenciales -&gt; %{http_code} verify=%{ssl_verify_result}\n&#x27; --max-time 20 $H/
+curl -s -o /dev/null -w &#x27;clave erronea -&gt; %{http_code}\n&#x27; -u admin:mala --max-time 20 $H/
+P=$(ssh $=K poc@&lt;ip&gt; &#x27;sudo grep ^WEB_PASSWORD= docker-stack/.env&#x27; | cut -d= -f2)
+printf &#x27;user = &quot;admin:%s&quot;\n&#x27; &quot;$P&quot; | curl -s -K - --max-time 30 -w &#x27;\ncon credenciales -&gt; %{http_code}\n&#x27; $H/ | sed &#x27;s/&lt;!-- --&gt;//g&#x27; | grep -oE &#x27;[0-9]+ clientes · página [0-9]+ de [0-9]+|No se pudo[^&lt;]*|con credenciales.*&#x27;
+for p in 3000 1521; do nc -z -G 5 &lt;ip&gt; $p &gt;/dev/null 2&gt;&amp;1 &amp;&amp; echo &quot;$p abierto&quot; || echo &quot;$p cerrado&quot;; done
+B(){ agent-browser --session poc2 &quot;$@&quot;; }
+fill(){ B fill &quot;input[name=$1]&quot; &quot;$2&quot; &gt;/dev/null; }
+save(){ B find role button click --name Guardar &gt;/dev/null; B wait 5000 &gt;/dev/null; }
+B set credentials admin &quot;$P&quot; &gt;/dev/null
+B open $H/clientes/nuevo &gt;/dev/null; B wait 4000 &gt;/dev/null
+fill nombre Íñigo; fill apellidos &quot;Prueba Web&quot;; fill email &lt;email&gt;; save; echo &quot;alta:&quot;; B get text &quot;tbody tr:first-child&quot;
+B click &quot;tbody tr:first-child a&quot; &gt;/dev/null; B wait 5000 &gt;/dev/null; fill ciudad Cádiz; save; echo &quot;edición:&quot;; B get text &quot;tbody tr:first-child&quot;
+B eval &quot;window.confirm=()=&gt;true&quot; &gt;/dev/null; B click &quot;tbody tr:first-child button&quot; &gt;/dev/null; B wait 5000 &gt;/dev/null; echo &quot;tras borrar:&quot;; B get text &quot;main &gt; div:last-child&quot;; B close &gt;/dev/null</pre></details><details><summary>35. 21:41:15 · Fix task order, redeploy and verify access <small>(0 s) ⚠ error</small></summary><pre>cd ~/2026/3-dic/ansible
+python3 -I - &lt;&lt;&#x27;EOF&#x27;
+p=&#x27;playbook.yml&#x27;; s=open(p).read()
+a=s.index(&quot;    - name: Construir la imagen de la app&quot;); b=s.index(&quot;    - name: Docker Compose\n&quot;)
+s=s[:a]+s[b:]
+old=&quot;      ansible.builtin.command: docker compose up -d --wait --wait-timeout 1800\n&quot;
+assert old in s
+s=s.replace(old,&quot;      ansible.builtin.command: docker compose up -d --build --wait --wait-timeout 1800\n&quot;)
+open(p,&#x27;w&#x27;).write(s)
+EOF
+S=&lt;temporal&gt;tchpad
+SECONDS=0; ACME_EMAIL=&lt;email&gt; ansible-playbook playbook.yml &gt; $S/play4.log 2&gt;&amp;1; echo &quot;exit=$? en ${SECONDS}s&quot;; grep -E &#x27;ok=&#x27; $S/play4.log; grep -A5 &#x27;^fatal&#x27; $S/play4.log | cut -c1-900
+K=&quot;-i $HOME/.ssh/oracle_poc_ed25519 -o BatchMode=yes&quot;
+ssh $=K poc@&lt;ip&gt; &#x27;sudo docker ps --format &quot;{{.Names}} {{.Status}}&quot;; sudo docker logs oracle-poc-app-1 2&gt;&amp;1 | tail -5&#x27;
+H=https://clientes.&lt;ip&gt;.sslip.io
+perl -e &#x27;sleep 30&#x27;
+curl -s -o /dev/null -w &#x27;sin credenciales -&gt; %{http_code} verify=%{ssl_verify_result}\n&#x27; --max-time 20 $H/
+curl -s -o /dev/null -w &#x27;clave erronea -&gt; %{http_code}\n&#x27; -u admin:mala --max-time 20 $H/
+P=$(ssh $=K poc@&lt;ip&gt; &#x27;sudo grep ^WEB_PASSWORD= docker-stack/.env&#x27; | cut -d= -f2)
+printf &#x27;user = &quot;admin:%s&quot;\n&#x27; &quot;$P&quot; | curl -s -K - --max-time 30 -w &#x27;\ncon credenciales -&gt; %{http_code}\n&#x27; $H/ | sed &#x27;s/&lt;!-- --&gt;//g&#x27; | grep -oE &#x27;[0-9]+ clientes · página [0-9]+ de [0-9]+|No se pudo[^&lt;]*|con credenciales.*&#x27;
+for p in 3000 1521; do nc -z -G 5 &lt;ip&gt; $p &gt;/dev/null 2&gt;&amp;1 &amp;&amp; echo &quot;$p abierto&quot; || echo &quot;$p cerrado&quot;; done</pre></details><details><summary>36. 21:41:22 · Fix build order in the playbook and check syntax <small>(1 s)</small></summary><pre>cd ~/2026/3-dic/ansible
+python3 -I - &lt;&lt;&#x27;EOF&#x27;
+p=&#x27;playbook.yml&#x27;; s=open(p).read()
+a=s.index(&quot;    - name: Construir la imagen de la app&quot;); b=s.index(&quot;    - name: Docker Compose\n&quot;)
+s=s[:a]+s[b:]
+old=&quot;      ansible.builtin.command: docker compose up -d --wait --wait-timeout 1800\n&quot;
+assert old in s
+s=s.replace(old,&quot;      ansible.builtin.command: docker compose up -d --build --wait --wait-timeout 1800\n&quot;)
+open(p,&#x27;w&#x27;).write(s)
+EOF
+ansible-playbook playbook.yml --syntax-check &amp;&amp; grep -nE &#x27;name: |up -d&#x27; playbook.yml | sed -n &#x27;/Contraseña de la web/,$p&#x27;</pre></details><details><summary>37. 21:41:31 · Update intent, specs and README <small>(1 s)</small></summary><pre>cd ~/2026/3-dic
+python3 -I - &lt;&lt;&#x27;EOF&#x27;
+def sub(f, old, new):
+    s = open(f).read()
+    assert s.count(old) == 1, (f, old)
+    open(f, &quot;w&quot;).write(s.replace(old, new))
+sub(&quot;intent.md&quot;, &quot;- Aplicación Next.js en local.&quot;, &quot;- Aplicación Next.js ejecutable en local y desplegada en la VM, publicada por Traefik\n  con HTTPS y usuario/contraseña.&quot;)
+sub(&quot;intent.md&quot;, &quot;Fuera de alcance\nAlta disponibilidad, backups, monitorización, CI/CD, despliegue de la app en cloud\ny autenticación de usuarios en la app.&quot;,
+    &quot;Fuera de alcance\nAlta disponibilidad, backups, monitorización, CI/CD y gestión de usuarios dentro de la app.&quot;)
+sub(&quot;specs.md&quot;, &quot;## 7. Estructura del repositorio&quot;, &quot;&quot;&quot;## 6.1 Aplicación web en la VM
+
+- Servicio `app` del Compose, construido en la VM desde `app/Dockerfile` (salida `standalone`).
+- URL: `https://clientes.&lt;ip&gt;.sslip.io`.
+- Basic auth en Traefik: usuario `admin`, contraseña `WEB_PASSWORD` de `~/docker-stack/.env`.
+- Límite de peticiones en Traefik; el puerto 3000 no se publica.
+- Conecta con Oracle por la red interna `db` (`oracle:1521/FREEPDB1`), sin túnel.
+- El túnel SSH sigue sirviendo para ejecutar la app en local.
+
+## 7. Estructura del repositorio&quot;&quot;&quot;)
+s = open(&quot;README.md&quot;).read()
+a = s.index(&quot;Por defecto el certificado es de **staging**&quot;); b = s.index(&quot;## 4. Túnel y aplicación&quot;)
+s = s[:a] + &quot;&quot;&quot;El certificado de Let&#x27;s Encrypt es el real. Para pruebas repetidas desde cero, añadir
+`-e acme_staging=true` y evitar así los límites de emisión.
+
+### Aplicación web
+
+El playbook también despliega la app en `https://clientes.&lt;ip&gt;.sslip.io`.
+Usuario `admin`; la contraseña se consulta con:
+
+```sh
+ssh -i ~/.ssh/oracle_poc_ed25519 poc@&lt;ip&gt; &#x27;sudo grep WEB_PASSWORD docker-stack/.env&#x27;
+```
+
+Para publicar cambios del código, repetir el playbook.
+
+&quot;&quot;&quot; + s[b:]
+s = s.replace(&quot;## 4. Túnel y aplicación&quot;, &quot;## 4. Túnel y aplicación en local (opcional)&quot;)
+open(&quot;README.md&quot;, &quot;w&quot;).write(s)
+EOF
+grep -n staging specs.md</pre></details><details><summary>38. 21:46:52 · Check containers, authentication and closed ports <small>(17 s)</small></summary><pre>K=&quot;-i $HOME/.ssh/oracle_poc_ed25519 -o BatchMode=yes -o ConnectTimeout=10&quot;
+gcloud compute instances describe oracle-poc --zone us-central1-a --project codecrypto-ai --format=&#x27;value(status)&#x27;
+ssh $=K poc@&lt;ip&gt; &#x27;sudo docker ps --format &quot;{{.Names}} {{.Status}}&quot;; sudo docker logs oracle-poc-app-1 2&gt;&amp;1 | tail -4&#x27;
+H=https://clientes.&lt;ip&gt;.sslip.io
+curl -s -o /dev/null -w &#x27;sin credenciales -&gt; %{http_code} verify=%{ssl_verify_result}\n&#x27; --max-time 20 $H/
+curl -s -o /dev/null -w &#x27;clave erronea -&gt; %{http_code}\n&#x27; -u admin:mala --max-time 20 $H/
+curl -s -o /dev/null -w &#x27;http -&gt; %{http_code} %{redirect_url}\n&#x27; --max-time 20 http://clientes.&lt;ip&gt;.sslip.io/
+for p in 3000 1521; do nc -z -G 5 &lt;ip&gt; $p &gt;/dev/null 2&gt;&amp;1 &amp;&amp; echo &quot;$p abierto&quot; || echo &quot;$p cerrado&quot;; done</pre></details><details><summary>39. 21:47:15 · Test CRUD on the public web app <small>(37 s)</small></summary><pre>K=&quot;-i $HOME/.ssh/oracle_poc_ed25519 -o BatchMode=yes&quot;; S=&lt;temporal&gt;tchpad
+H=https://clientes.&lt;ip&gt;.sslip.io
+P=$(ssh $=K poc@&lt;ip&gt; &#x27;sudo grep ^WEB_PASSWORD= docker-stack/.env&#x27; | cut -d= -f2)
+printf &#x27;user = &quot;admin:%s&quot;\n&#x27; &quot;$P&quot; | curl -s -K - --max-time 30 -w &#x27;\ncon credenciales -&gt; %{http_code}\n&#x27; $H/ | sed &#x27;s/&lt;!-- --&gt;//g&#x27; | grep -oE &#x27;[0-9]+ clientes · página [0-9]+ de [0-9]+|No se pudo[^&lt;]*|con credenciales.*&#x27;
+B(){ agent-browser --session poc3 &quot;$@&quot;; }
+fill(){ B fill &quot;input[name=$1]&quot; &quot;$2&quot; &gt;/dev/null; }
+save(){ B find role button click --name Guardar &gt;/dev/null; B wait 5000 &gt;/dev/null; }
+B open about:blank &gt;/dev/null; B set credentials admin &quot;$P&quot; &gt;/dev/null
+B open $H/clientes/nuevo &gt;/dev/null; B wait 4000 &gt;/dev/null
+fill nombre Íñigo; fill apellidos &quot;Prueba Web&quot;; fill email &lt;email&gt;; save; echo &quot;duplicado:&quot;; B get text &quot;p.error&quot;
+fill email &lt;email&gt;; save; echo &quot;alta:&quot;; B get text &quot;tbody tr:first-child&quot;
+B click &quot;tbody tr:first-child a&quot; &gt;/dev/null; B wait 5000 &gt;/dev/null; fill ciudad Cádiz; save; echo &quot;edición:&quot;; B get text &quot;tbody tr:first-child&quot;
+B screenshot $S/web.png &gt;/dev/null
+B eval &quot;window.confirm=()=&gt;true&quot; &gt;/dev/null; B click &quot;tbody tr:first-child button&quot; &gt;/dev/null; B wait 5000 &gt;/dev/null; echo &quot;tras borrar:&quot;; B get text &quot;main &gt; div:last-child&quot;; B close &gt;/dev/null
+curl -s -o /dev/null -w &#x27;whoami %{http_code}\n&#x27; --max-time 15 https://whoami.&lt;ip&gt;.sslip.io/</pre></details><details><summary>40. 21:47:55 · Identify the extra client record <small>(3 s)</small></summary><pre>printf &quot;connect / as sysdba\nalter session set container=FREEPDB1;\nset heading off feedback off linesize 120\nselect id, to_char(creado_en,&#x27;DD-MM HH24:MI&#x27;) creado_utc, case when email like &#x27;%%@example.com&#x27; then &#x27;ejemplo&#x27; else &#x27;otro&#x27; end from app_clientes.clientes order by id desc fetch first 2 rows only;\n&quot; | ssh -i ~/.ssh/oracle_poc_ed25519 -o BatchMode=yes poc@&lt;ip&gt; &#x27;sudo docker exec -i oracle sqlplus -S /nolog&#x27;; lsof -nP -iTCP:1521 -iTCP:3000 -sTCP:LISTEN | awk &#x27;{print $1,$9}&#x27;</pre></details><h3>Otras tools</h3><details><summary>20:22:30 · Read</summary><pre>{
+ &quot;file_path&quot;: &quot;~/2026/3-dic/intent.md&quot;
+}</pre></details><details><summary>20:22:34 · ToolSearch</summary><pre>{
+ &quot;query&quot;: &quot;select:WebSearch&quot;
+}</pre></details><details><summary>20:22:39 · WebSearch</summary><pre>{
+ &quot;query&quot;: &quot;Oracle AI Database 26ai Free latest version container image resource limits 2 CPU 2GB RAM 12GB&quot;,
+ &quot;mode&quot;: &quot;extended&quot;
+}</pre></details><details><summary>20:23:18 · AskUserQuestion</summary><pre>{
+ &quot;questions&quot;: [
+  {
+   &quot;question&quot;: &quot;Pides abrir los puertos 80 y 443 en la VM, pero con el intent actual no hay nada que escuche en ellos (Next.js corre en local). ¿Para qué los quieres?&quot;,
+   &quot;header&quot;: &quot;80/443&quot;,
+   &quot;multiSelect&quot;: false,
+   &quot;options&quot;: [
+    {
+     &quot;label&quot;: &quot;Solo abrir firewall (Recommended)&quot;,
+     &quot;description&quot;: &quot;Quedan abiertos sin servicio, para uso futuro.&quot;
+    },
+    {
+     &quot;label&quot;: &quot;Traefik + HTTPS&quot;,
+     &quot;description&quot;: &quot;Reverse proxy con Let&#x27;s Encrypt y *.sslip.io, con una página de prueba.&quot;
+    },
+    {
+     &quot;label&quot;: &quot;Oracle ORDS/APEX&quot;,
+     &quot;description&quot;: &quot;Publicar la consola web/REST de Oracle por 443. Amplía alcance y superficie de ataque.&quot;
+    },
+    {
+     &quot;label&quot;: &quot;No abrirlos&quot;,
+     &quot;description&quot;: &quot;Quitar el requisito; solo SSH.&quot;
+    }
+   ]
+  },
+  {
+   &quot;question&quot;: &quot;¿Cómo restringimos el SSH (puerto 22), que es la vía del túnel a Oracle?&quot;,
+   &quot;header&quot;: &quot;SSH&quot;,
+   &quot;multiSelect&quot;: false,
+   &quot;options&quot;: [
+    {
+     &quot;label&quot;: &quot;Solo mi IP pública (Recommended)&quot;,
+     &quot;description&quot;: &quot;Simple; si cambia tu IP hay que volver a aplicar Terraform.&quot;
+    },
+    {
+     &quot;label&quot;: &quot;IAP de Google&quot;,
+     &quot;description&quot;: &quot;22 no expuesto a internet; el túnel pasa por gcloud y requiere sesión activa.&quot;
+    },
+    {
+     &quot;label&quot;: &quot;Abierto a internet&quot;,
+     &quot;description&quot;: &quot;Solo con clave; cómodo para varios alumnos o equipos, más expuesto.&quot;
+    }
+   ]
+  },
+  {
+   &quot;question&quot;: &quot;El intent dice proyecto &#x27;codecripto-ai&#x27;, pero tu configuración de gcloud usa &#x27;codecrypto-ai&#x27;. No he podido listarlos porque la sesión está caducada. ¿Cuál es?&quot;,
+   &quot;header&quot;: &quot;Proyecto&quot;,
+   &quot;multiSelect&quot;: false,
+   &quot;options&quot;: [
+    {
+     &quot;label&quot;: &quot;codecrypto-ai (Recommended)&quot;,
+     &quot;description&quot;: &quot;El de tu configuración &#x27;cc&#x27;; el del intent sería una errata.&quot;
+    },
+    {
+     &quot;label&quot;: &quot;codecripto-ai&quot;,
+     &quot;description&quot;: &quot;Es un proyecto distinto y existe tal cual.&quot;
+    }
+   ]
+  },
+  {
+   &quot;question&quot;: &quot;El intent pide Ubuntu 22.04, cuyo soporte estándar termina en 2027. ¿Lo mantenemos?&quot;,
+   &quot;header&quot;: &quot;Ubuntu&quot;,
+   &quot;multiSelect&quot;: false,
+   &quot;options&quot;: [
+    {
+     &quot;label&quot;: &quot;Mantener 22.04&quot;,
+     &quot;description&quot;: &quot;Respeta el requisito; suficiente para una PoC.&quot;
+    },
+    {
+     &quot;label&quot;: &quot;Subir a 24.04&quot;,
+     &quot;description&quot;: &quot;Soporte más largo; Oracle va en Docker, así que el cambio es mínimo.&quot;
+    }
+   ]
+  }
+ ]
+}</pre></details><details><summary>21:38:45 · ToolSearch</summary><pre>{
+ &quot;query&quot;: &quot;select:TaskStop&quot;
+}</pre></details><details><summary>21:38:46 · TaskStop</summary><pre>{
+ &quot;task_id&quot;: &quot;bfue3lga9&quot;
+}</pre></details></html>

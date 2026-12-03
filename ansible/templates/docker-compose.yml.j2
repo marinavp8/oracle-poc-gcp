@@ -1,0 +1,83 @@
+name: oracle-poc
+
+services:
+  oracle:
+    image: container-registry.oracle.com/database/free:23.26.4.0
+    container_name: oracle
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      ORACLE_PWD: ${ORACLE_PWD}
+    ports:
+      - "127.0.0.1:1521:1521"
+    volumes:
+      - oradata:/opt/oracle/oradata
+    networks: [db]
+
+  traefik:
+    image: traefik:v3.8.0
+    restart: unless-stopped
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --providers.docker.network=oracle-poc_web
+      - --entrypoints.web.address=:80
+      - --entrypoints.web.http.redirections.entrypoint.to=websecure
+      - --entrypoints.web.http.redirections.entrypoint.scheme=https
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.le.acme.email={{ acme_email }}
+      - --certificatesresolvers.le.acme.storage=/acme/{{ 'staging' if acme_staging | bool else 'prod' }}.json
+      - --certificatesresolvers.le.acme.httpchallenge.entrypoint=web
+{% if acme_staging | bool %}
+      - --certificatesresolvers.le.acme.caserver=https://acme-staging-v02.api.letsencrypt.org/directory
+{% endif %}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - acme:/acme
+      - ./auth:/auth:ro
+    networks: [web]
+
+  whoami:
+    image: traefik/whoami:v1.12.0
+    restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.whoami.rule=Host(`whoami.{{ inventory_hostname }}.sslip.io`)
+      - traefik.http.routers.whoami.entrypoints=websecure
+      - traefik.http.routers.whoami.tls.certresolver=le
+    networks: [web]
+
+  app:
+    build: ./app
+    image: oracle-poc-app
+    restart: unless-stopped
+    depends_on:
+      oracle:
+        condition: service_healthy
+    environment:
+      ORACLE_USER: app_clientes
+      ORACLE_PASSWORD: ${APP_PASSWORD}
+      ORACLE_CONNECT_STRING: oracle:1521/FREEPDB1
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.clientes.rule=Host(`clientes.{{ inventory_hostname }}.sslip.io`)
+      - traefik.http.routers.clientes.entrypoints=websecure
+      - traefik.http.routers.clientes.tls.certresolver=le
+      - traefik.http.routers.clientes.middlewares=clientes-auth,clientes-limite
+      - traefik.http.middlewares.clientes-auth.basicauth.usersfile=/auth/users
+      - traefik.http.middlewares.clientes-auth.basicauth.removeheader=true
+      - traefik.http.middlewares.clientes-limite.ratelimit.average=20
+      - traefik.http.middlewares.clientes-limite.ratelimit.burst=40
+      - traefik.http.services.clientes.loadbalancer.server.port=3000
+    networks: [web, db]
+
+volumes:
+  oradata:
+  acme:
+
+networks:
+  web:
+  db:
